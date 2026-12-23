@@ -65,7 +65,7 @@ KBIG_LAYERS=$(seq -s, 9 20) KBIG=256 python eval_sparse.py --model Qwen/Qwen3-4B
    Chains wait for markers in `gsm/chain.log`; that log is included, so finished steps count as done.
 
 ## Checkpoints
-GitHub release `ckpt-v3` of this repo, `study{4b,8b}__NAME.pt`:
+Public on Hugging Face: https://huggingface.co/Ksgk-fy/RGA (`study{4b,8b}/NAME.pt`). Same files in the GitHub release `ckpt-v3` of this repo (`study{4b,8b}__NAME.pt`):
 | name | trained on | target |
 |---|---|---|
 | `p1_rga`, `p1_dsa` | phase 1 | RGA / attention |

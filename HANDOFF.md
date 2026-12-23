@@ -25,7 +25,7 @@ only rotate each layer's key vectors.
 - To fix first: the ">= 500 items" threshold in the chain; add `tacotest` to `analysis/compare_tables.py` and relax its 1000-item assert. Then a GPU smoke test.
 
 ## 4. APIGen on 8B
-176 and 131 keys are done. The 98, 76 and 69 rungs and the indexer-error run remain: `chain_apigen_8b.sh`.
+`results/TABLES.txt` lists the finished key budgets (176, 131, 98, 76, 69 planned). Any that are missing, and the indexer-error run, remain: `chain_apigen_8b.sh`.
 
 ## 5. Report
 `protocol/make_plan.py` + `plan_results.json`: add APIGen, LiveCodeBench at 16k tokens, corrected v3 tables, the LookThere and
