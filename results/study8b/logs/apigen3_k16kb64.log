@@ -1,4 +1,4 @@
-
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 5774.73it/s]
 batch 0 RRA0: 32 problems, 17865 tokens, 105s
 batch 0 DDA0: 32 problems, 15018 tokens, 46s
 batch 0 RRA1: 32 problems, 18811 tokens, 125s
@@ -27,3 +27,109 @@ batch 6 RRA0: 32 problems, 14100 tokens, 106s
 batch 6 DDA0: 32 problems, 15617 tokens, 122s
 batch 6 RRA1: 32 problems, 13841 tokens, 54s
 batch 6 DDA1: 32 problems, 16860 tokens, 83s
+batch 7 RRA0: 32 problems, 9492 tokens, 23s
+batch 7 DDA0: 32 problems, 9843 tokens, 26s
+batch 7 RRA1: 32 problems, 9349 tokens, 24s
+batch 7 DDA1: 32 problems, 9688 tokens, 25s
+batch 8 RRA0: 32 problems, 9757 tokens, 21s
+batch 8 DDA0: 32 problems, 10737 tokens, 23s
+batch 8 RRA1: 32 problems, 10100 tokens, 21s
+batch 8 DDA1: 32 problems, 10210 tokens, 21s
+batch 9 RRA0: 32 problems, 13018 tokens, 34s
+batch 9 DDA0: 32 problems, 15722 tokens, 44s
+batch 9 RRA1: 32 problems, 13656 tokens, 28s
+batch 9 DDA1: 32 problems, 14973 tokens, 42s
+batch 10 RRA0: 32 problems, 10026 tokens, 30s
+batch 10 DDA0: 32 problems, 11125 tokens, 43s
+batch 10 RRA1: 32 problems, 10218 tokens, 29s
+batch 10 DDA1: 32 problems, 10442 tokens, 29s
+batch 11 RRA0: 32 problems, 13413 tokens, 51s
+batch 11 DDA0: 32 problems, 12804 tokens, 43s
+batch 11 RRA1: 32 problems, 13453 tokens, 60s
+batch 11 DDA1: 32 problems, 16260 tokens, 77s
+batch 12 RRA0: 32 problems, 11353 tokens, 22s
+batch 12 DDA0: 32 problems, 11300 tokens, 21s
+batch 12 RRA1: 32 problems, 11247 tokens, 21s
+batch 12 DDA1: 32 problems, 12194 tokens, 23s
+batch 13 RRA0: 32 problems, 10893 tokens, 26s
+batch 13 DDA0: 32 problems, 12117 tokens, 28s
+batch 13 RRA1: 32 problems, 12297 tokens, 45s
+batch 13 DDA1: 32 problems, 12654 tokens, 46s
+batch 14 RRA0: 32 problems, 14794 tokens, 34s
+batch 14 DDA0: 32 problems, 15375 tokens, 36s
+batch 14 RRA1: 32 problems, 14311 tokens, 36s
+batch 14 DDA1: 32 problems, 16171 tokens, 45s
+batch 15 RRA0: 32 problems, 11405 tokens, 22s
+batch 15 DDA0: 32 problems, 12552 tokens, 39s
+batch 15 RRA1: 32 problems, 13618 tokens, 45s
+batch 15 DDA1: 32 problems, 11120 tokens, 28s
+batch 16 RRA0: 32 problems, 11403 tokens, 24s
+batch 16 DDA0: 32 problems, 12817 tokens, 30s
+batch 16 RRA1: 32 problems, 11399 tokens, 26s
+batch 16 DDA1: 32 problems, 10741 tokens, 23s
+batch 17 RRA0: 32 problems, 11499 tokens, 24s
+batch 17 DDA0: 32 problems, 11182 tokens, 25s
+batch 17 RRA1: 32 problems, 11311 tokens, 22s
+batch 17 DDA1: 32 problems, 12055 tokens, 24s
+batch 18 RRA0: 32 problems, 9953 tokens, 20s
+batch 18 DDA0: 32 problems, 10250 tokens, 20s
+batch 18 RRA1: 32 problems, 10607 tokens, 22s
+batch 18 DDA1: 32 problems, 10668 tokens, 20s
+batch 19 RRA0: 32 problems, 11415 tokens, 26s
+batch 19 DDA0: 32 problems, 11452 tokens, 36s
+batch 19 RRA1: 32 problems, 12046 tokens, 31s
+batch 19 DDA1: 32 problems, 12037 tokens, 26s
+batch 20 RRA0: 32 problems, 12663 tokens, 27s
+batch 20 DDA0: 32 problems, 12935 tokens, 33s
+batch 20 RRA1: 32 problems, 12633 tokens, 34s
+batch 20 DDA1: 32 problems, 13538 tokens, 48s
+batch 21 RRA0: 32 problems, 10767 tokens, 30s
+batch 21 DDA0: 32 problems, 8344 tokens, 16s
+batch 21 RRA1: 32 problems, 10362 tokens, 30s
+batch 21 DDA1: 32 problems, 10016 tokens, 27s
+batch 22 RRA0: 32 problems, 17535 tokens, 37s
+batch 22 DDA0: 32 problems, 15760 tokens, 26s
+batch 22 RRA1: 32 problems, 16722 tokens, 29s
+batch 22 DDA1: 32 problems, 18363 tokens, 48s
+batch 23 RRA0: 32 problems, 10939 tokens, 27s
+batch 23 DDA0: 32 problems, 11066 tokens, 29s
+batch 23 RRA1: 32 problems, 11315 tokens, 28s
+batch 23 DDA1: 32 problems, 11594 tokens, 32s
+batch 24 RRA0: 32 problems, 17719 tokens, 127s
+batch 24 DDA0: 32 problems, 13880 tokens, 60s
+batch 24 RRA1: 32 problems, 12466 tokens, 40s
+batch 24 DDA1: 32 problems, 12166 tokens, 33s
+batch 25 RRA0: 32 problems, 11156 tokens, 26s
+batch 25 DDA0: 32 problems, 10789 tokens, 24s
+batch 25 RRA1: 32 problems, 12406 tokens, 34s
+batch 25 DDA1: 32 problems, 10939 tokens, 25s
+batch 26 RRA0: 32 problems, 16120 tokens, 59s
+batch 26 DDA0: 32 problems, 14839 tokens, 27s
+batch 26 RRA1: 32 problems, 14615 tokens, 34s
+batch 26 DDA1: 32 problems, 14743 tokens, 40s
+batch 27 RRA0: 32 problems, 11188 tokens, 21s
+batch 27 DDA0: 32 problems, 12951 tokens, 33s
+batch 27 RRA1: 32 problems, 11133 tokens, 23s
+batch 27 DDA1: 32 problems, 11361 tokens, 24s
+batch 28 RRA0: 32 problems, 12021 tokens, 27s
+batch 28 DDA0: 32 problems, 13154 tokens, 41s
+batch 28 RRA1: 32 problems, 11123 tokens, 25s
+batch 28 DDA1: 32 problems, 12290 tokens, 31s
+batch 29 RRA0: 32 problems, 10093 tokens, 21s
+batch 29 DDA0: 32 problems, 11395 tokens, 33s
+batch 29 RRA1: 32 problems, 10172 tokens, 22s
+batch 29 DDA1: 32 problems, 10490 tokens, 23s
+batch 30 RRA0: 32 problems, 13801 tokens, 52s
+batch 30 DDA0: 32 problems, 12997 tokens, 53s
+batch 30 RRA1: 32 problems, 14125 tokens, 68s
+batch 30 DDA1: 32 problems, 13347 tokens, 53s
+batch 31 RRA0: 8 problems, 2178 tokens, 15s
+batch 31 DDA0: 8 problems, 2211 tokens, 13s
+batch 31 RRA1: 8 problems, 2008 tokens, 13s
+batch 31 DDA1: 8 problems, 2121 tokens, 13s
+protocol/results/study8b/apigen3_k16kb64.jsonl: 1000 problems | model Qwen/Qwen3-8B k=16 W=64 maxn=8192 ctx=8192 batch=32 prefill=sparse (per-token, same step as decoding) | scorer=correct_mv
+  full              84.3%  unclosed 5
+  RRA0              81.5%  unclosed 1  vs full: 45:17 p=0.000497
+  DDA0              82.3%  unclosed 0  vs full: 40:20 p=0.0135
+  RRA1              82.3%  unclosed 0  vs full: 41:21 p=0.0151
+  DDA1              83.1%  unclosed 0  vs full: 33:21 p=0.134

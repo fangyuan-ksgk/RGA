@@ -18,11 +18,11 @@ MATH             86.6 full 52.3 RGA 44.05 DSA 36.25 diff +7.80  {'RR0': 43.5, 'R
 MATH             81.5 full 52.3 RGA 45.50 DSA 38.40 diff +7.10  {'RR0': 45.3, 'RR1': 45.7} {'DD0': 38.2, 'DD1': 38.6} sw3_math_k8kb32_eot.jsonl
 MATH             75.8 full 52.3 RGA 41.75 DSA 30.45 diff +11.30  {'RR0': 41.1, 'RR1': 42.4} {'DD0': 30.6, 'DD1': 30.3} sw3_math_k8kb16_eot.jsonl
 MATH             69.0 full 52.3 RGA 35.05 DSA 20.65 diff +14.40  {'RR0': 35.3, 'RR1': 34.8} {'DD0': 20.8, 'DD1': 20.5} sw3_math_k4_eot.jsonl
-SKIP (unfinished) protocol/results/study8b/apigen3_k16kb64.jsonl 224
 
 ## 8b
 APIGen          176.1 full 84.3 RGA 82.90 DSA 83.45 diff -0.55  {'RRA0': 82.6, 'RRA1': 83.2} {'DDA0': 83.7, 'DDA1': 83.2} apigen3_A.jsonl
 APIGen          130.9 full 84.3 RGA 82.00 DSA 82.95 diff -0.95  {'RRA0': 82.0, 'RRA1': 82.0} {'DDA0': 83.2, 'DDA1': 82.7} apigen3_k32kb128.jsonl
+APIGen           97.9 full 84.3 RGA 81.90 DSA 82.70 diff -0.80  {'RRA0': 81.5, 'RRA1': 82.3} {'DDA0': 82.3, 'DDA1': 83.1} apigen3_k16kb64.jsonl
 GSM8K           177.0 full 87.3 RGA 84.05 DSA 83.80 diff +0.25  {'RR0': 84.0, 'RR1': 84.1} {'DD0': 83.6, 'DD1': 84.0} sw3_gsm_k112_eot.jsonl
 GSM8K           153.5 full 87.3 RGA 85.85 DSA 86.80 diff -0.95  {'RR0': 85.5, 'RR1': 86.2} {'DD0': 86.7, 'DD1': 86.9} sw3_gsm_k32kb192_eot.jsonl
 GSM8K           120.5 full 87.3 RGA 85.90 DSA 84.90 diff +1.00  {'RR0': 85.4, 'RR1': 86.4} {'DD0': 84.6, 'DD1': 85.2} p2v3_gsm_A_eot.jsonl
