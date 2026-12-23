@@ -24,8 +24,8 @@ only rotate each layer's key vectors.
 `taco_test.py`, `chains/chain_tacotest.sh`, items in `gsm/tacotest_items.json` (386 of 1000 kept: 528 could not be graded, 83 copies of training problems, 3 duplicates).
 - To fix first: the ">= 500 items" threshold in the chain; add `tacotest` to `analysis/compare_tables.py` and relax its 1000-item assert. Then a GPU smoke test.
 
-## 4. APIGen on 8B
-`results/TABLES.txt` lists the finished key budgets (176, 131, 98, 76, 69 planned). Any that are missing, and the indexer-error run, remain: `chain_apigen_8b.sh`.
+## 4. APIGen on 8B - finished
+All five key budgets are in `results/TABLES.txt`; indexer error is in `analysis/indexer_error_8b_apigen_trained_summary.txt`. Only the agy review of these results is missing.
 
 ## 5. Report
 `protocol/make_plan.py` + `plan_results.json`: add APIGen, LiveCodeBench at 16k tokens, corrected v3 tables, the LookThere and

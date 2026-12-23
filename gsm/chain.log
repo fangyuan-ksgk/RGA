@@ -206,3 +206,4 @@ LT_FAILED rlg_s0 stopped by hand: KL rising, same settings as ltg_s0
 LT2_DONE
 APIGEN8B_IDXERR_DONE
 APIGEN8B_TRAIN_DONE
+APIGEN_8B_DONE
