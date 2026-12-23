@@ -36,7 +36,7 @@ cp chains/*.sh .                                   # chains are run from the rep
 # main env: Python 3.12, torch 2.8.0+cu128 and triton 3.4.0 came from the system image (--system-site-packages)
 uv venv --system-site-packages ~/venv35 && uv pip install -p ~/venv35/bin/python -r env/venv35.txt
 uv venv ~/venv_vllm && uv pip install -p ~/venv_vllm/bin/python -r env/venv_vllm.txt    # vllm 0.10.1.1, only for data generation
-bash env/restore.sh                                # checkpoints and training traces from the GitHub release (needs GITHUB_TOKEN)
+bash env/restore.sh                                # checkpoints and training traces from the GitHub release
 # Claude Code memory: the folder name is the working directory with / replaced by -
 mkdir -p ~/.claude/projects/-home-$USER/memory ~/.claude/skills && cp memory/*.md ~/.claude/projects/-home-$USER/memory/ && cp -r skills/agy ~/.claude/skills/
 ```

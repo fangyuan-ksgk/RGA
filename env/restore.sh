@@ -1,7 +1,7 @@
 #!/bin/bash
-# Download checkpoints and traces from the private GitHub release into the repo layout. Needs GITHUB_TOKEN with repo access. Run from the repo root.
+# Download checkpoints and traces from the GitHub release into the repo layout. Set GITHUB_TOKEN only to avoid rate limits. Run from the repo root.
 set -euo pipefail
-API=https://api.github.com/repos/fangyuan-ksgk/RGA; H="Authorization: token ${GITHUB_TOKEN:?set GITHUB_TOKEN}"
+API=https://api.github.com/repos/fangyuan-ksgk/RGA; H="${GITHUB_TOKEN:+Authorization: token $GITHUB_TOKEN}"; H="${H:-X-No-Auth: 1}"
 for TAG in ckpt-v3 data-v3; do
   curl -sfL -H "$H" $API/releases/tags/$TAG | python3 -c 'import json,sys; [print(a["id"],a["name"]) for a in json.load(sys.stdin)["assets"]]' | while read -r id name; do
     case $name in
