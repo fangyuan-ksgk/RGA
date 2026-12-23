@@ -1,0 +1,36 @@
+
+batch 0 questp4: 32 problems, 235948 tokens, 2075s
+batch 1 questp4: 32 problems, 228907 tokens, 2072s
+batch 2 questp4: 32 problems, 224342 tokens, 2072s
+batch 3 questp4: 32 problems, 237015 tokens, 2071s
+batch 4 questp4: 32 problems, 225610 tokens, 2071s
+batch 5 questp4: 32 problems, 205768 tokens, 2074s
+batch 6 questp4: 32 problems, 238077 tokens, 2071s
+batch 7 questp4: 32 problems, 202014 tokens, 2073s
+batch 8 questp4: 32 problems, 220288 tokens, 2072s
+batch 9 questp4: 32 problems, 205836 tokens, 2074s
+batch 10 questp4: 32 problems, 224523 tokens, 2071s
+batch 11 questp4: 32 problems, 233233 tokens, 2072s
+batch 12 questp4: 32 problems, 229163 tokens, 2072s
+batch 13 questp4: 32 problems, 219540 tokens, 2072s
+batch 14 questp4: 32 problems, 216184 tokens, 2071s
+batch 15 questp4: 32 problems, 225558 tokens, 2072s
+batch 16 questp4: 32 problems, 212556 tokens, 2073s
+batch 17 questp4: 32 problems, 220520 tokens, 2074s
+batch 18 questp4: 32 problems, 223759 tokens, 2072s
+batch 19 questp4: 32 problems, 225481 tokens, 2072s
+batch 20 questp4: 32 problems, 236727 tokens, 2071s
+batch 21 questp4: 32 problems, 225539 tokens, 2073s
+batch 22 questp4: 32 problems, 231844 tokens, 2073s
+batch 23 questp4: 32 problems, 221114 tokens, 2072s
+batch 24 questp4: 32 problems, 230394 tokens, 2074s
+batch 25 questp4: 32 problems, 236353 tokens, 2072s
+batch 26 questp4: 32 problems, 226610 tokens, 2074s
+batch 27 questp4: 32 problems, 225617 tokens, 2072s
+batch 28 questp4: 32 problems, 208882 tokens, 2073s
+batch 29 questp4: 32 problems, 231034 tokens, 2072s
+batch 30 questp4: 32 problems, 228725 tokens, 2077s
+batch 31 questp4: 8 problems, 55264 tokens, 632s
+protocol/results/study8b/dom_lcb8k_A_quest.jsonl: 1000 problems | model Qwen/Qwen3-8B k=16 W=16 maxn=8192 ctx=8192 batch=32 prefill=sparse (per-token, same step as decoding) | scorer=correct_mv
+  full              41.9%  unclosed 558
+  questp4            8.3%  unclosed 880  vs full: 336:0 p=1.43e-101

@@ -1,0 +1,16 @@
+printed toy: right-sign keys of 10 | RGA push 6 | SparDA push 6 
+
+always 'helps' sign, all keys      0.7800 +- 0.0020
+RGA KL                             0.2672 +- 0.0038
+SparDA KL                          0.0482 +- 0.0006
+LaProx KL                          0.0499 +- 0.0007
+RGA-bounded KL                     0.2711 +- 0.0039
+start KL                           0.3155 +- 0.0043
+RGA push sign, all keys            0.5380 +- 0.0019
+SparDA push sign, all keys         0.4548 +- 0.0023
+RGA push sign, unselected          0.6845 +- 0.0023
+SparDA push sign, unselected       0.5098 +- 0.0030
+RGA top-k                          0.6429 +- 0.0031
+SparDA top-k                       0.6159 +- 0.0029
+LaProx top-k                       0.6078 +- 0.0029
+RGA-bounded top-k                  0.7007 +- 0.0030

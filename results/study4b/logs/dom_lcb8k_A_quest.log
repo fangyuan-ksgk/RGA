@@ -1,0 +1,29 @@
+
+batch 0 questp4: 32 problems, 205782 tokens, 2049s
+batch 1 questp4: 32 problems, 213366 tokens, 2045s
+batch 2 questp4: 32 problems, 194989 tokens, 2045s
+batch 3 questp4: 32 problems, 193187 tokens, 2053s
+batch 4 questp4: 32 problems, 209951 tokens, 2047s
+batch 5 questp4: 32 problems, 214464 tokens, 2051s
+batch 6 questp4: 32 problems, 215725 tokens, 2044s
+batch 7 questp4: 32 problems, 198606 tokens, 2054s
+batch 8 questp4: 32 problems, 198590 tokens, 2049s
+batch 9 questp4: 32 problems, 188410 tokens, 2049s
+batch 10 questp4: 32 problems, 193464 tokens, 2052s
+batch 11 questp4: 32 problems, 211835 tokens, 2051s
+batch 12 questp4: 32 problems, 209062 tokens, 2054s
+batch 13 questp4: 32 problems, 225493 tokens, 2048s
+batch 14 questp4: 32 problems, 198529 tokens, 2046s
+batch 15 questp4: 32 problems, 222758 tokens, 2045s
+batch 16 questp4: 32 problems, 204889 tokens, 2047s
+batch 17 questp4: 32 problems, 212693 tokens, 2050s
+batch 18 questp4: 32 problems, 207835 tokens, 2043s
+batch 19 questp4: 32 problems, 201670 tokens, 2045s
+batch 20 questp4: 32 problems, 211013 tokens, 2044s
+batch 21 questp4: 32 problems, 191656 tokens, 2045s
+batch 22 questp4: 32 problems, 204156 tokens, 2047s
+batch 23 questp4: 32 problems, 221063 tokens, 2047s
+batch 24 questp4: 8 problems, 51774 tokens, 603s
+protocol/results/study4b/dom_lcb8k_A_quest.jsonl: 1000 problems | model Qwen/Qwen3-4B k=32 W=16 maxn=8192 ctx=8192 batch=32 prefill=sparse (per-token, same step as decoding) | scorer=correct_mv
+  full              43.1%  unclosed 546
+  questp4           21.3%  unclosed 753  vs full: 229:11 p=3.59e-54

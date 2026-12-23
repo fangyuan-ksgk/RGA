@@ -1,0 +1,88 @@
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+batch 0 full: 64 problems, 189108 tokens, 106s
+batch 0 RR0: 64 problems, 179834 tokens, 68s
+batch 0 DD0: 64 problems, 187922 tokens, 68s
+batch 0 RR1: 64 problems, 182604 tokens, 68s
+batch 0 DD1: 64 problems, 185263 tokens, 68s
+batch 1 full: 64 problems, 183091 tokens, 104s
+batch 1 RR0: 64 problems, 167607 tokens, 68s
+batch 1 DD0: 64 problems, 183967 tokens, 68s
+batch 1 RR1: 64 problems, 175196 tokens, 68s
+batch 1 DD1: 64 problems, 174654 tokens, 68s
+batch 2 full: 64 problems, 188282 tokens, 104s
+batch 2 RR0: 64 problems, 181260 tokens, 69s
+batch 2 DD0: 64 problems, 187116 tokens, 68s
+batch 2 RR1: 64 problems, 182124 tokens, 68s
+batch 2 DD1: 64 problems, 185252 tokens, 68s
+batch 3 full: 64 problems, 191125 tokens, 104s
+batch 3 RR0: 64 problems, 178980 tokens, 68s
+batch 3 DD0: 64 problems, 185375 tokens, 68s
+batch 3 RR1: 64 problems, 173206 tokens, 68s
+batch 3 DD1: 64 problems, 188557 tokens, 68s
+batch 4 full: 64 problems, 171673 tokens, 104s
+batch 4 RR0: 64 problems, 158761 tokens, 68s
+batch 4 DD0: 64 problems, 155566 tokens, 68s
+batch 4 RR1: 64 problems, 162964 tokens, 68s
+batch 4 DD1: 64 problems, 165816 tokens, 68s
+batch 5 full: 64 problems, 183992 tokens, 104s
+batch 5 RR0: 64 problems, 180023 tokens, 68s
+batch 5 DD0: 64 problems, 188663 tokens, 68s
+batch 5 RR1: 64 problems, 174639 tokens, 68s
+batch 5 DD1: 64 problems, 178181 tokens, 68s
+batch 6 full: 64 problems, 196475 tokens, 104s
+batch 6 RR0: 64 problems, 183400 tokens, 68s
+batch 6 DD0: 64 problems, 185895 tokens, 68s
+batch 6 RR1: 64 problems, 181790 tokens, 68s
+batch 6 DD1: 64 problems, 190988 tokens, 68s
+batch 7 full: 64 problems, 183716 tokens, 104s
+batch 7 RR0: 64 problems, 173154 tokens, 68s
+batch 7 DD0: 64 problems, 179390 tokens, 68s
+batch 7 RR1: 64 problems, 178310 tokens, 68s
+batch 7 DD1: 64 problems, 177935 tokens, 68s
+batch 8 full: 64 problems, 193819 tokens, 104s
+batch 8 RR0: 64 problems, 182732 tokens, 68s
+batch 8 DD0: 64 problems, 184945 tokens, 68s
+batch 8 RR1: 64 problems, 180891 tokens, 68s
+batch 8 DD1: 64 problems, 185990 tokens, 68s
+batch 9 full: 64 problems, 173393 tokens, 104s
+batch 9 RR0: 64 problems, 164998 tokens, 68s
+batch 9 DD0: 64 problems, 170269 tokens, 68s
+batch 9 RR1: 64 problems, 167197 tokens, 68s
+batch 9 DD1: 64 problems, 168823 tokens, 68s
+batch 10 full: 64 problems, 189352 tokens, 104s
+batch 10 RR0: 64 problems, 179061 tokens, 68s
+batch 10 DD0: 64 problems, 186415 tokens, 68s
+batch 10 RR1: 64 problems, 184471 tokens, 68s
+batch 10 DD1: 64 problems, 188793 tokens, 68s
+batch 11 full: 64 problems, 179561 tokens, 104s
+batch 11 RR0: 64 problems, 177060 tokens, 68s
+batch 11 DD0: 64 problems, 183144 tokens, 68s
+batch 11 RR1: 64 problems, 176273 tokens, 68s
+batch 11 DD1: 64 problems, 175004 tokens, 69s
+batch 12 full: 64 problems, 174780 tokens, 104s
+batch 12 RR0: 64 problems, 161795 tokens, 68s
+batch 12 DD0: 64 problems, 160412 tokens, 68s
+batch 12 RR1: 64 problems, 157325 tokens, 68s
+batch 12 DD1: 64 problems, 157795 tokens, 68s
+batch 13 full: 64 problems, 170481 tokens, 104s
+batch 13 RR0: 64 problems, 155476 tokens, 68s
+batch 13 DD0: 64 problems, 170638 tokens, 68s
+batch 13 RR1: 64 problems, 154826 tokens, 68s
+batch 13 DD1: 64 problems, 158583 tokens, 68s
+batch 14 full: 64 problems, 190388 tokens, 104s
+batch 14 RR0: 64 problems, 178785 tokens, 68s
+batch 14 DD0: 64 problems, 182882 tokens, 68s
+batch 14 RR1: 64 problems, 181964 tokens, 68s
+batch 14 DD1: 64 problems, 183406 tokens, 68s
+batch 15 full: 40 problems, 108591 tokens, 84s
+batch 15 RR0: 40 problems, 101949 tokens, 63s
+batch 15 DD0: 40 problems, 105706 tokens, 63s
+batch 15 RR1: 40 problems, 101849 tokens, 63s
+batch 15 DD1: 40 problems, 105094 tokens, 63s
+protocol/results/study8b/dom_mmlupro_A.jsonl: 1000 problems | model Qwen/Qwen3-8B k=16 W=16 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct_mv
+  full              45.4%  unclosed 364
+  RR0               46.9%  unclosed 363  vs full: 54:69 p=0.207
+  DD0               45.0%  unclosed 413  vs full: 69:65 p=0.796
+  RR1               46.5%  unclosed 355  vs full: 57:68 p=0.371
+  DD1               44.8%  unclosed 384  vs full: 69:63 p=0.664

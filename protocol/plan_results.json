@@ -1,0 +1,505 @@
+{
+ "status": {
+  "1": "4B done; 8B traces and val labels done, train labels running",
+  "2": "4B done; 8B oracle done",
+  "3": "done for 4B and 8B at the plan budgets: both arms collapse when used alone (0-4% accuracy, >95% unfinished outputs), room to iterate",
+  "4": "v3 (user settings: W 64 train+eval, top-16 targets both arms, no pos filter) done for 4B and 8B (2026-12-07): 8B only RGA matches full on GSM8K and MATH; 4B MATH all match, GSM8K RGA below (loops). v1/v2 kept for the record.",
+  "5": "v3 (user settings) done 2026-12-08: 4B MATH min keys RGA 153 vs DSA 176, GSM8K RGA none / DSA 176; 8B min keys RGA 120.5 vs DSA 153 on both MATH and GSM8K. Earlier v1 entries kept for the record (bugs, see warnings).",
+  "6": "done for 4B and 8B (2026-11-24), budget A",
+  "7": "done with bug fixes (4B 2026-12-01, 8B 2026-12-02): 4B both arms match full at budget A; 8B DSA matches full, RGA below (DSA passes via shorter thinking; when both finish, DSA is below full). v1 rows (buggy) kept for the record. 16k LCB (v3 settings): 4B done 2026-12-04, 8B done 2026-12-06 (RGA > DSA on all pairings)."
+ },
+ "decisions": {
+  "D1": "keep MATH500 in phase 1 (user, 2026-11-18); MATH is OOD for phase 2 only. MATH500 has 500 items, so about 2.5 completions per item are needed",
+  "D2": "widen the pools (user, 2026-11-18): code = HumanEval + MBPP, BFCL = several v3 categories; repeat-sample an item only where a source is still short, documented per item",
+  "D5": "P1-DSA target = attention probabilities summed over all heads and all sparse layers (the phase-1 indexer is shared), restricted to selectable keys, renormalised, stored as top-128 keys + weights (same sparse size as the RGA label; top-128 holds 73-89% of the mass on 0.6B test traces)",
+  "D3": "full corpus is labelled (pilot shows about 20 GPU-hours for 4B)"
+ },
+ "log": [
+  "2026-11-18: plan written. Verified MATH held-out 0-999 has 0 exact-text overlap with MATH500.",
+  "2026-11-18: D1 keep MATH500; D2 widen pools. Window baseline MATH k16+kb64 (8B) and k32+kb256 (4B): 0.0%, every answer unfinished.",
+  "2026-11-18: phase-1 item list: per source 1600 prompts (GSM8K-train 4200+, MATH500 x3, HumanEval+MBPP x<=2, BFCL pool 1000+ x<=2), split by item; traces trimmed to 1250 train + 125 val per source. Added label-attn and phase1 --dsa; phase1 --stream avoids caching hidden states (5000 x 4096 tokens would need ~200 GB RAM).",
+  "2026-11-18: 8B MATH min matching budget on the legacy indexer = k16+kb64 (50 keys): kb48 fails (45.0 vs 49.8, 96:48), DSA 37.0. Oracle comparison script written; it uses the RGA labels' window W for all selectors so the candidate sets match.",
+  "2026-11-18: labelling pilot done (4B, about 5 s per 1000 tokens). Quest page-4 rerun paused at 128/1000 (about 17 min per batch) so that corpus generation runs first; it resumes after.",
+  "2026-11-18: 4B phase-1 corpus generated (6400 prompts, 32 dropped under 128 tokens). Median generated tokens: BFCL 273, code 2001, GSM8K 1653, MATH 3666; finished before 4096: 99%, 73%, 91%, 56%. BFCL traces are short, so it contributes far fewer labelled query rows than the other sources.",
+  "2026-11-18: oracle 4B (500 val traces, token-weighted). KL@64/@128/agree@128: RGA 0.0194/0.0131/97.52%, attention mass 0.0612/0.0295/95.96%, Quest p4 0.193/0.099/92.97%, window 0.530/0.413/84.39%, random 0.450/0.326/86.13%. Caveat: RGA labels are built by greedily minimising this KL on these traces, so the KL comparison favours RGA by construction; argmax agreement is not optimised directly and also favours RGA (97.52 vs 95.96%). The RGA order is shared by all layers while attention mass is chosen per layer.",
+  "2026-11-18: phase-1 settings fixed before results: 6000 steps, lr 1e-3 OneCycle, AdamW wd 0.01, 4 heads, d 64, seed 0, 256 query rows per step, streamed dense pass. Tested 10 steps per arm on 4B val labels (0.35 s/step).",
+  "2026-11-19: 4B phase 2 (budget A = k32+kb256; full 87.1% GSM8K, 52.3% MATH; counts are full-only:row-only). MATH (out of distribution): the phase-2 objective decides it. Every RGA phase-2 cell matches or beats full (RR 52.8 and 53.5, DR 54.5, the last significantly above full, p=.049); every DSA phase-2 cell is significantly below full (DD 49.3 and 50.0, RD 48.9). Head to head on MATH: RR vs DD 77:42 (p=.002, seed 0) and 72:37 (p=.001, seed 1); DR vs DD 84:32 (p=1.5e-6). GSM8K (in distribution): the DSA phase-2 cells and DR match full; RR is significantly below full in both seeds (84.2, 83.9), and RR vs DD is 39:55 (p=.12) and 28:54 (p=.005). So the RGA phase-1 init followed by RGA phase 2 costs GSM8K accuracy, while the DSA init followed by RGA phase 2 does not (DR vs RR on GSM8K 59:44, p=.17, not significant). Caveats: one budget so far (the min-k sweep is queued), and the off-diagonal cells have one seed.",
+  "2026-11-20: 4B min-k sweep, diagonal cells, both seeds; keys = 1 sink + 16 window + mean selected (k32+kb256 128.1, k32+kb192 105.5, k56+kb128 98.4, k32+kb128 82.9, uniform k112 129). Accuracy (seed 0 / seed 1); full 52.3 MATH, 87.1 GSM8K. MATH: RR 52.8/53.5 (128), 52.9/51.4 (106), 50.7/51.8 (98), 51.8/51.4 (83), 46.9/47.5 (uniform 129); DD 49.3/50.0, 48.3/49.2, 43.9/46.7, 46.2/46.3, 41.5/42.3. RR matches full (p>=.05) at every per-layer budget in both seeds, down to the lowest pre-set rung (83 keys: diff -0.5 [-2.4,+1.4] and -0.9 [-3.1,+1.3]); DD is significantly below full at every budget. RR beats DD at every budget in both seeds (+2.2 to +6.8 points, p<=.033). GSM8K: RR 84.2/83.9 (128), 83.3/83.6 (uniform 129), 82.8/83.6 (98); DD 85.8/86.5, 82.3/81.7, 83.4/83.6. Only DD at k32+kb256 matches full; RR vs DD on GSM8K: -1.6 (n.s.) / -2.6 (p=.005) at 128 keys, n.s. at the other two budgets. Uniform k=112 is worse than per-layer budgets with fewer keys for both methods on MATH. Because RR has not failed on the ladder, lower MATH rungs were added (k16+kb128 72.5, k32+kb64 60.3, k16+kb64 50.3 keys; same cells and seeds), run before the 8B pipeline. Also: legacy 8B Quest page 4 at k16+kb64 on MATH = 26.2% vs full 49.8 (255:19).",
+  "2026-11-20: NEW DIRECTION (user): dynamic budget, i.e. the indexer decides how many keys each query attends to in each layer instead of a fixed k. Method (rga2.train phase2 --dyn): each layer gets a 2-parameter calibration u = exp(a)*score + b that predicts log(value) of a key, where value = -gate gradient = KL saved by attending to it (the RGA signal). Each step samples a price per key (KL units, log-uniform 3e-6..1e-3); the forward keeps every candidate with u > log(price) (cap 256), and BCE(sigmoid(u - log price), value > price) is added to the ranking loss. At decode (DYN_PRICE) the same rule runs per query and layer; the only knob is the price, a single exchange rate between accuracy and attention, not a count. Probe on the RR checkpoint: at price 1e-3 the median query has 0 valuable keys in layer 35, 3-9 in layers 2 and 10, 7-24 in layer 18, i.e. the mid-layer pattern we set by hand with kb emerges. Run (chain_dyn4b.sh, before the 8B pipeline): matched to RGA>RGA seed 0 except --dyn; eval MATH at prices 1e-4, 3e-5, 1e-5, 3e-6 and GSM8K at 3e-5, 1e-5, reporting accuracy and token-weighted mean keys per layer against the fixed-budget RR curve.",
+  "2026-11-20: 4B baselines at budget A (k32+kb256, 128 keys), same 1000 items. Quest page 4: MATH 43.4% (full 52.3; 120:31 vs full), GSM8K 82.6% (full 87.1; 73:28). Window (the k most recent keys before the 16-token window): 0.0% on both, every answer unfinished, as in the legacy runs. Head to head vs Quest: math RR0 vs Quest 123:29 p=5.6e-15; math RR1 vs Quest 126:25 p=2e-17; math DD0 vs Quest 103:44 p=1.3e-06; math DD1 vs Quest 99:33 p=7.5e-09; gsm RR0 vs Quest 76:60 p=0.2; gsm RR1 vs Quest 71:58 p=0.29; gsm DD0 vs Quest 73:41 p=0.0035; gsm DD1 vs Quest 72:33 p=0.00018.",
+  "2026-11-20: 4B lower MATH rungs (both seeds). RR: 51.6/50.8 at k16+kb128 (72.5 keys, matches full: 59:52 p=.57, 68:53 p=.20); 45.4/44.9 at k32+kb64 (60.3 keys, below full); 47.5/47.7 at k16+kb64 (50.3 keys, below full). DD: 44.7/46.7, 40.2/40.5, 39.6/40.2, all far below full. So the 4B MATH minimum for RR is 72.5 keys per layer, both seeds; DD matches full at no budget up to 129 keys. The middle-layer budget matters more than the rest: k16+kb128 (72.5 keys) matches, k32+kb64 (60.3 keys) fails by ~7 points.",
+  "2026-11-20: Dynamic budget (user request: the model decides how many keys each query attends to). Per-layer calibration maps indexer score to the log KL a key saves; at a price, keep keys worth more than the price (cap 256). Run 1 (dyn_s0, trained with window 64, evaluated with 16): 12.1% MATH at 54.1 keys/layer, failed. Teacher-forced KL on 8 MATH val traces (W=16, selected keys beyond sink+window, dynamic vs RR fixed-K at the same mean count): dyn_s0 0.207 vs 0.112 at 32, 0.069 vs 0.064 at 65, 0.025 vs 0.039 at 105. Retrained with W=16 (dyn_w16): 0.130 vs 0.106 at 35, 0.075 vs 0.080 at 50, 0.041 vs 0.058 at 72, 0.020 vs 0.036 at 114. Per-future-token value (dyn_w16n) was no better. 1000-item MATH/GSM8K evals of dyn_w16 queued at prices 8e-5 to 1.5e-5.",
+  "2026-11-20: Dynamic budget round 2, 1000-item evals (keys/layer token-weighted incl. sink+window). dyn_w16 MATH: 16.6% @58.8, 32.0% @70.8, 39.4% @97.2, 45.1% @125.2 (full 52.3; fixed RR 51.6% @72.5, 52.8% @128). dyn_w16n MATH: 33.1% @70.3, 40.2% @96.8. dyn_w16 GSM8K: 66.4% @67.3, 77.1% @89.2, 81.2% @130.8 (full 87.1). All far below full and below the fixed layer-split RR; about equal to RR with a UNIFORM budget (46.9% @129). The teacher-forced KL win over uniform fixed-K did not carry over to accuracy against the hand layer split. Failures are long non-terminating generations (594 unclosed vs 378 full at p5e-5). The count grows with context: 37 selected keys/layer for 1-2k-token outputs, 56 for 3-4k.",
+  "2026-11-20: Why the dynamic budget fails. (1) Not the decoder: replaying 8 full-model MATH traces through the eval decoder gives top-1 agreement 0.939 (dyn_w16, p3e-5) vs 0.905 (RR k16+kb128), matching the training-time forward. (2) Not the layer split as measured teacher-forced: on 8 long MATH traces (to 4096) dyn_w16 has lower KL than RR k16+kb128 in every position bucket (0.059 vs 0.132 at p3e-5) and tracks the full model's hesitation-token probability better. (3) The failure appears only in the model's own generations: 'Wait' per 1k tokens 4.66 (dyn p3e-5) and 3.82 (p2e-5) vs 3.00 full and 2.46 RR k16+kb128; outputs run longer and 491 vs 383 never finish. They are not repetition loops (13 vs 7 loopy). Teacher-forced KL on full-model traces does not predict generation accuracy across selection rules. Inference-only variants queued: a 16-key floor per layer, and a 4x cheaper price in layers 9-20.",
+  "2026-11-21: Inference-only variants of dyn_w16, MATH 1000 (keys/layer incl. sink+window): 16-key floor per layer: 40.9% @68.4 (no floor 32.0% @70.8), 44.8% @96.8 (39.4% @97.2). 4x cheaper price in layers 9-20 alone: 23.9% @112 (worse). Floor + cheaper middle at price 8e-5: 48.2% @91.9 (best dynamic so far, still below full 52.3 and fixed RR 51.6% @72.5). Layers left with a handful of keys hurt generation even though teacher-forced KL barely moves. Next (round 3): train on the sparse model's own generations (2000 GSM8K-train prompts regenerated by dyn_w16 + floor) mixed 50/50 with full-model traces.",
+  "2026-11-21: 8B oracle comparison on 499 val traces (KL/token at 64 / 128 keys): RGA 0.0194 / 0.0131, attention mass 0.0522 / 0.0240, Quest 0.1947 / 0.0970, window 0.668 / 0.527. Same ordering as 4B: the RGA target is 2.7x (64) and 1.8x (128) lower KL than attention mass.",
+  "2026-11-21: Dynamic round 3 training ran out of memory twice beside the 8B label-rga job (45 GB); it is requeued to start after the 8B train labels. The 2000 own-generation traces are already made (mean 2019 generated tokens).",
+  "2026-11-22: Dynamic round 3 (dyn_onp: trained on 50% own sparse generations + 50% full-model traces, otherwise as dyn_w16), MATH 1000: 40.3% @65.5 (floor 16, p5e-5; dyn_w16 40.9% @68.4), 46.5% @92.9 (floor 16, p3e-5; dyn_w16 44.8% @96.8), 29.7% @69.2 (no floor; dyn_w16 32.0% @70.8). Training on its own generations does not close the gap. Next: dynamic only within a layer (per-layer prices calibrated on GSM8K-train so each layer's mean count equals the fixed 16/128 split), against the same checkpoint at the fixed split.",
+  "2026-11-22: The same dyn_w16 checkpoint at the fixed 16/128 split (no dynamic selection) gets 47.5% on MATH at 72.5 keys/layer (RR 51.6%). The layer-matched dynamic evals ran beside the 8B phase-2 jobs and ran out of memory. The collision also failed 8B rr_s0. All were requeued to run one at a time (chain_fix8b).",
+  "2026-11-22: All phase-1-alone results removed from this report until phase 1 is measured fairly (user decision). Raw files are kept on disk, not reported.",
+  "2026-11-22: 8B step 4 done at budget A (k16+kb128, 72.5 keys/layer), 1000 GSM8K + 1000 MATH each; full 87.3% / 49.8%.",
+  "2026-11-23: headline result (8B MATH min keys, RGA 61 vs DSA none up to 273) added to the report at the user's request.",
+  "2026-11-23: step-4 ablation added (phase-2 training, step-matched; RGA = 1.55x DSA FLOPs/step). FLOP-matched runs started then cancelled at the user's request (step matching is enough for now).",
+  "2026-11-23: step 5 done. 8B MATH ladder: RGA fails at kb48 (44 keys) and kb32, so min keys = 61. Baselines at A: 8B Quest 59.1 GSM / 31.5 MATH, window 0 / 0; 4B Quest 82.6 / 43.4, window 0 / 0.",
+  "2026-11-23: phase-1-alone results reinstated (4B and 8B, plan budgets, 1000 items each). Both arms collapse (0-4%); the user OK'd them as fairly measured.",
+  "2026-11-23: step 6 added at the user's request (code + general reasoning + instruction following); runs before the dynamic-budget extra.",
+  "2026-11-24: step 6 4B done (LCB, MMLU-Pro, IFEval). DSA > RGA on code at the 4096 cap; tie elsewhere.",
+  "2026-11-24: step 6 8B done. Code: both sparse below full, RGA slightly ahead of DSA (4B was the reverse); MMLU-Pro/IFEval match full.",
+  "2026-11-24: dynamic budget (extra, 4B MATH): layer-matched prices without a floor collapse (9.4% @ 89 keys/layer); with floor 4: 42.0% @ 82 vs fixed k16+kb128 47.5% @ 72.5 (full 52.3). Dynamic allocation still loses to the fixed split.",
+  "2026-11-25: LCB 8192 4B: DSA = full (43.5 vs 43.1), RGA 31.8/32.1. RGA's clearest weakness so far: code on 4B.",
+  "2026-11-25: 8B LCB @8192 done; both indexers ~15 pts below full, DSA slightly ahead of RGA.",
+  "2026-11-25: step 7 added at the user's request (train on code, test on code): TACO code traces at 8192 tokens for phase 2, LCB @8192 test. Queued after the step-6 Quest @8192 baseline.",
+  "2026-11-25: Quest @8192 (step-6 extra) paused after 224/1000 items on 4B (~18 h per model); it resumes after step 7.",
+  "2026-11-26: step 7 4B done. Code-trained RGA 40.5/39.1 (GSM-trained 31.8/32.1), still below full 43.1 and DSA 43.4/45.0. Phase 2 at 8192 needed gradient checkpointing for RGA (OOM otherwise), ~3.4 h per RGA run vs 2.1 h DSA.",
+  "2026-11-26: 8B RGA phase 2 at 8192 ran out of memory (indexer activations ~36 GB plus a per-head G buffer). Fixed without changing the training: per-indexer checkpointing, per-layer loss backward, and G summed over heads in-kernel (max parameter difference vs the original code after 3 steps 4e-6). Peak 59 GB; ~21 s/step, ~12 h per RGA run. Quest @8192 resumes after step 7.",
+  "2026-11-27: step 7 8B done. Code training: RGA 34.9/33.8, DSA 34.8/36.4, full 41.9; RGA = DSA on seed 0, DSA ahead on seed 1. Quest @8192 extra resumed.",
+  "2026-11-29: Quest @8192 done: 4B 21.3, 8B 8.3 (full 43.1 / 41.9). GPU idle; nothing queued.",
+  "2026-11-29: code min-keys sweep started (user's choice): code-trained RGA/DSA, LCB @8192, match = both seeds p>=.05 vs full. 4B k32+kb: DSA (matches at A) down 192/128 (105/83 keys), RGA (below at A) up 384/512 (173/218 keys); 8B k16+kb: both up 256/512/1024 (118/208/389 keys). Each method stops once its search is settled.",
+  "2026-11-29: code sweep 4B done. Min keys matching full on LCB @8192: DSA 105 (kb192; fails at 83), RGA 173 (kb384; fails at 128). On code, DSA needs fewer keys.",
+  "2026-11-30: agy (Gemini) audit found 4 bugs (W mismatch, RGA target size, zero-G rows, truncated code traces); all confirmed. Code sweep stopped. Fixes added behind flags (--target_k, --pos_target, --require_code, gen_vllm --ctx; --train_W 16) and reviewed by agy before launch; step 7 re-run started (chain_code_v2.sh). Steps 4-5 to be re-run after.",
+  "2026-12-01: step 7 v2 4B done (fixes for the 4 agy-found bugs). RGA 43.7/43.2, DSA 45.1/46.3, full 43.1; checked by agy; DSA edge over full is a shorter-CoT / cap effect (agy).",
+  "2026-12-02: step 7 v2 8B done. RGA 37.0/39.5 (below full), DSA 39.9/39.9 (= full), full 41.9; checked by agy. 8B ddc2_s1 first OOMed at step 1575; fixed with a layerwise DSA backward (agy-reviewed; 3-step test bit-identical).",
+  "2026-12-02: step 4 v2 4B done (agy-checked): GSM8K RGA below full (repetition loops), DSA = full; MATH both = full, RGA ahead of DSA head to head.",
+  "2026-12-03: step 4 v2 8B done (agy-checked). RGA regressed on all 6 8B evals; DSA improved on all 12 evals. Ablation and step 5 wait for the user.",
+  "2026-12-03: indexer error vs offline selection on code (4B, val code and LCB): RGA indexer 28-37% lower KL than DSA; both miss most low-attention offline-RGA keys (agy-verified).",
+  "2026-12-04: 4B LCB at 16k done (v3 code ckpts), agy-verified: full 57.1, RGA 52.9/53.4, DSA 54.6/54.6; RGA better upon completion and beyond 8k, worse on finishing (loops).",
+  "2026-12-06: 8B LCB at 16k done (agy-verified): RGA 52.2/52.4 > DSA 49.5/48.8 on all 4 pairings (p .003-.019); full 59.5.",
+  "2026-12-07: step 4 v3 8B done (agy-verified): only RGA matches full on both seeds on GSM8K and MATH; RGA > DSA on MATH (69:33, 75:38 p<.001).",
+  "2026-12-07: step 5 v3 4B done (agy-verified): min keys MATH 176 both arms, GSM8K RGA none, DSA 176; RGA far ahead of DSA below the minimum on MATH (69 keys 34.9 vs 20.8).",
+  "2026-12-08: step 5 v3 8B done (agy-verified): min keys RGA 120.5 vs DSA 153 on MATH and GSM8K; RGA > DSA on MATH at every rung.",
+  "2026-12-08: 4B MATH addendum rung 153 keys (agy-verified): RGA matches full, DSA fails both seeds -> 4B MATH min keys RGA 153 vs DSA 176."
+ ],
+ "pilot": {
+  "label_rate": "4B: 20 own GSM8K traces (mean 1650 tokens, max 4096) took 8.2 s each on average, about 5 s per 1000 tokens, 23 s at 4096. Estimate for 5500 phase-1 traces of about 2500 tokens: about 20 GPU-hours (4B), roughly 40 (8B). Feasible without reducing the corpus"
+ },
+ "data": {
+  "4B": {
+   "p1_train": "5000",
+   "p1_val": "500"
+  }
+ },
+ "oracle": {
+  "4B": {
+   "4B RGA oracle": {
+    "kl64": "0.0194",
+    "kl128": "0.0131",
+    "agree128": "97.52%"
+   },
+   "4B attention-mass oracle": {
+    "kl64": "0.0612",
+    "kl128": "0.0295",
+    "agree128": "95.96%"
+   },
+   "4B Quest (page 4)": {
+    "kl64": "0.1932",
+    "kl128": "0.0992",
+    "agree128": "92.97%"
+   },
+   "4B window": {
+    "kl64": "0.5299",
+    "kl128": "0.4133",
+    "agree128": "84.39%"
+   },
+   "4B random": {
+    "kl64": "0.4500",
+    "kl128": "0.3260",
+    "agree128": "86.13%"
+   }
+  },
+  "8B": {
+   "8B RGA oracle": {
+    "kl64": "0.0194",
+    "kl128": "0.0131",
+    "agree128": "97.85%"
+   },
+   "8B attention-mass oracle": {
+    "kl64": "0.0522",
+    "kl128": "0.0240",
+    "agree128": "96.57%"
+   },
+   "8B Quest (page 4)": {
+    "kl64": "0.1947",
+    "kl128": "0.0970",
+    "agree128": "93.79%"
+   },
+   "8B window": {
+    "kl64": "0.6678",
+    "kl128": "0.5272",
+    "agree128": "84.74%"
+   },
+   "8B random": {
+    "kl64": "0.5463",
+    "kl128": "0.3819",
+    "agree128": "86.75%"
+   }
+  }
+ },
+ "p2": {
+  "4B": {
+   "RGA>RGA": {
+    "gsm": "84.2, 83.9 (64:35, 60:28; p<.01)",
+    "math": "52.8, 53.5 (52:57, 47:59; n.s.)",
+    "mink_math": "73 (k16+kb128), both seeds"
+   },
+   "RGA>DSA": {
+    "gsm": "86.6 (35:30; n.s.)",
+    "math": "48.9 (73:39; p=.002)"
+   },
+   "DSA>RGA": {
+    "gsm": "85.7 (52:38; n.s.)",
+    "math": "54.5 (46:68; p=.049, above full)"
+   },
+   "DSA>DSA": {
+    "gsm": "85.8, 86.5 (41:28, 36:30; n.s.)",
+    "math": "49.3, 50.0 (67:37, 62:39; p=.004, .03)",
+    "mink_math": "none <=129 keys"
+   }
+  },
+  "8B": {
+   "RGA>RGA": {
+    "gsm": "86.9, 87.4 (39:35, 42:43; n.s.)",
+    "math": "52.3, 51.5 (53:78 p=.036 above full; 59:76 n.s.)",
+    "mink_math": "73 (k16+kb128), both seeds"
+   },
+   "RGA>DSA": {
+    "gsm": "86.5 (40:32; n.s.)",
+    "math": "44.2 (94:38; p<1e-5)"
+   },
+   "DSA>RGA": {
+    "gsm": "83.9 (62:28; p<.001)",
+    "math": "44.1 (106:49; p<1e-5)"
+   },
+   "DSA>DSA": {
+    "gsm": "85.8, 86.1 (45:30, 44:32; n.s.)",
+    "math": "45.2, 46.4 (83:37, 79:45; p<1e-4, .003)",
+    "mink_math": "none at 73 keys (larger budgets in step 5)"
+   }
+  }
+ },
+ "p1": {
+  "4B": {
+   "RGA": {
+    "gsm_A": "0.0 (871:0)",
+    "math_A": "1.6 (508:1)",
+    "math_B": "0.7 (517:1)"
+   },
+   "DSA": {
+    "gsm_A": "0.1 (870:0)",
+    "math_A": "0.0 (523:0)",
+    "math_B": "0.0 (523:0)"
+   }
+  },
+  "8B": {
+   "RGA": {
+    "gsm_A": "0.0 (873:0)",
+    "math_A": "0.5 (493:0)",
+    "math_B": "0.0 (498:0)"
+   },
+   "DSA": {
+    "gsm_A": "3.7 (836:0)",
+    "math_A": "3.2 (468:2)",
+    "math_B": "0.2 (496:0)"
+   }
+  }
+ },
+ "summary": {
+  "4B": {
+   "RGA>RGA": {
+    "mink_gsm": "none <=129 keys",
+    "mink_math": "73 (k16+kb128)",
+    "h2h_math": "wins 16/16, +2.2 to +7.9 pts"
+   },
+   "DSA>DSA": {
+    "mink_gsm": "128 (k32+kb256)",
+    "mink_math": "none <=129 keys"
+   }
+  },
+  "8B": {
+   "RGA>RGA": {
+    "mink_gsm": "73 (k16+kb128), both seeds",
+    "mink_math": "61 (k16+kb96), both seeds; 44 fails",
+    "h2h_math": "+4 to +8 pts at every budget"
+   },
+   "DSA>DSA": {
+    "mink_gsm": "73 (k16+kb128), both seeds",
+    "mink_math": "none up to 273 keys"
+   }
+  }
+ },
+ "headline": {
+  "text": "On MATH, Qwen3-8B with the RGA indexer attends to 3.5% of the context (61 keys per layer in 34 of 36 layers, vs about 1,740 keys for full attention, averaged over all generated tokens) and matches full-attention accuracy (51.0% and 51.3% for the two seeds vs 49.8% full; 1000 held-out problems, paired sign test p >= 0.05). The DSA indexer at the same 3.5% scores 43.0% and 44.1%, 6-7 points below full, and it stays significantly below full at every budget tested, even when given 16% of the context (273 keys per layer: 46.3% and 47.2%).",
+  "rows": [
+   [
+    "39 (2.2%)",
+    "k16+kb32",
+    "41.4, 43.5 (p<1e-6)",
+    "32.3, 32.7 (p<1e-38)"
+   ],
+   [
+    "44 (2.6%)",
+    "k16+kb48",
+    "46.4, 45.4 (p=.006, <.001)",
+    "37.7, 39.0 (p<1e-19)"
+   ],
+   [
+    "50 (2.9%)",
+    "k16+kb64",
+    "47.4 (p=.04), 48.7 (match)",
+    "40.2, 41.5 (p<1e-11)"
+   ],
+   [
+    "61 (3.5%)",
+    "k16+kb96",
+    "51.0 (match), 51.3 (match)",
+    "43.0, 44.1 (p<1e-5)"
+   ],
+   [
+    "73 (4.2%)",
+    "k16+kb128 (A)",
+    "52.3 (above full), 51.5 (match)",
+    "45.2, 46.4 (p<1e-4, .003)"
+   ],
+   [
+    "129 (7.4%)",
+    "uniform k112",
+    "46.4 (p=.002), 48.7 (match)",
+    "42.0, 42.7 (p<1e-9)"
+   ],
+   [
+    "273 (15.7%)",
+    "uniform k256",
+    "50.0 (match), 49.5 (match)",
+    "46.3, 47.2 (p=.001, .014)"
+   ]
+  ],
+  "note": "Keys per layer in parentheses as % of the mean full-attention context (1,736 tokens, averaged over generated tokens, 8B MATH). The first 2 layers stay dense, so averaged over all 36 layers the 61-key budget is about 154 keys (9% of context, 11x). Training-free baselines at 73 keys (4.2%): Quest (4-token pages) 31.5%, sliding window 0.0% (with sparse prefill the window loses the question). [WARNING 2026-12-02: the window-baseline runs had a bug found by agy: on layers 9-20 they used the RGA seed-0 indexer instead of the window, so these 0.0% numbers are not a clean window baseline. Re-run with the fix in step 5 v2.] Phase-2 indexers were trained at the per-layer budget, so uniform budgets are partly outside their training setup. WARNING (2026-11-30): produced with bugs 1-3 found by agy (train W=64 vs eval W=16; RGA target top-16 instead of 128; all-zero G rows supervised). To be re-run after step 7."
+ },
+ "abl_steps": {
+  "text": "Tentative. Both phase-2 objectives get the same number of gradient steps (2000; same data, init, optimizer, schedule, K range), so the 2x2 diagonal is already step-matched. The objectives differ in cost per step: RGA (online GA) needs a backward pass through the frozen LM to get gate gradients; DSA needs no LM backward but computes each sparse layer's full attention probabilities. Analytic count (protocol/p2_flops.py, mean over the 4000 phase-2 traces): RGA costs 1.55x DSA per step on both models.",
+  "rows": [
+   [
+    "4B",
+    "RGA>RGA",
+    "2000",
+    "54.0",
+    "108",
+    "84.2, 83.9",
+    "52.8, 53.5"
+   ],
+   [
+    "4B",
+    "DSA>DSA",
+    "2000",
+    "34.7",
+    "69",
+    "85.8, 86.5",
+    "49.3, 50.0"
+   ],
+   [
+    "8B",
+    "RGA>RGA",
+    "2000",
+    "98.7",
+    "197",
+    "86.9, 87.4",
+    "52.3, 51.5"
+   ],
+   [
+    "8B",
+    "DSA>DSA",
+    "2000",
+    "64.0",
+    "128",
+    "85.8, 86.1",
+    "45.2, 46.4"
+   ]
+  ],
+  "note": "Accuracy = seeds 0, 1 at budget A (copied from the 2x2). Full attention: 4B 87.1 / 52.3, 8B 87.3 / 49.8. Not run: a FLOP-matched variant (DSA given 3.1k steps, or RGA 1.3k steps) - deferred, step matching chosen for now."
+ },
+ "domains": {
+  "text": "Does the indexer generalise beyond maths? Phase 2 trains on GSM8K traces only; phase 1 on BFCL, GSM8K, HumanEval+MBPP and MATH500. Three held-out domains, chosen to include long outputs (MATH vs GSM8K showed the gap opens with longer context): LiveCodeBench v6 lite (1000 of 1055 problems, May 2023-Apr 2025; pass all public+private tests; disjoint from the phase-1 code sources), MMLU-Pro (1000, general multi-subject reasoning, 10 options), IFEval (all 541; prompt-level strict). Same decoding as steps 4-5 (sparse prefill, 4096 tokens, greedy); budget A (4B k32+kb256, 8B k16+kb128); diagonal cells, 2 seeds; Quest p4 at the same budget. Cells: accuracy (seeds 0, 1) and paired counts vs full.",
+  "4B": {
+   "Full": {
+    "lcb": "23.4",
+    "mmlupro": "45.0",
+    "ifeval": "78.0",
+    "lcb8k": "43.1"
+   },
+   "RGA>RGA": {
+    "lcb": "21.6, 22.7 (53:35, 43:36; n.s.)",
+    "mmlupro": "47.8, 48.2 (53:81, 44:76; above full)",
+    "ifeval": "81.3, 80.0 (35:53, 37:48; n.s.)",
+    "lcb8k": "31.8, 32.1 (148:35, 136:26; below full)"
+   },
+   "DSA>DSA": {
+    "lcb": "28.7, 29.1 (19:72, 18:75; above full)",
+    "mmlupro": "47.2, 48.1 (48:70, 48:79; n.s., above full)",
+    "ifeval": "81.9, 80.6 (28:49, 34:48; above full, n.s.)",
+    "lcb8k": "43.5, 43.2 (54:58, 60:61; = full)"
+   },
+   "Quest p4": {
+    "lcb": "13.6 (101:3)",
+    "mmlupro": "37.3 (124:47)",
+    "ifeval": "71.2 (72:35)",
+    "lcb8k": "21.3 (229:11)"
+   }
+  },
+  "len": {
+   "lcb": "3138 / 3167",
+   "mmlupro": "2724 / 2867",
+   "ifeval": "1210 / 1084",
+   "lcb8k": "5864 / 5945"
+  },
+  "note": "Mean output = full attention, 4B / 8B. 4B: no sparse method loses to full on MMLU-Pro or IFEval; RGA = DSA there (paired 51:45, 54:53; 30:33, 33:36). LiveCodeBench: DSA beats RGA (96:25, 83:19) and full (+5.5 pts). Caveat: 75% of full-attention outputs hit the 4096-token cap; 62 of DSA's 72 wins over full are items where full ran out of tokens, so at this cap LCB mostly measures finishing in time. RGA-specific failure on 4B: it often ends the answer without closing the code fence (59/34 outputs vs 7-10 for full/DSA); accepting an unterminated final block lifts RGA to 23.5/24.4 (= full) but DSA still leads (80:26, 68:18). 8B: the code result reverses. Both sparse indexers fall below full on LCB (RGA -2.7/-3.3 pts, DSA -4.4/-4.5), RGA ahead of DSA (45:28 p=.06, 52:40 n.s.); the fence failure does not occur (4-6 outputs per row). MMLU-Pro: RGA ahead of DSA (64:45, 66:49; n.s.), both match full. IFEval: all match full, RGA = DSA. Quest falls far below full everywhere. LCB at 8192 tokens (follow-up; 55% of full outputs still hit the cap): on 4B, DSA matches full (43.5/43.2 vs 43.1) while RGA falls 11 points (31.8/32.1; vs DSA 23:140, 25:136). Accepting unterminated code blocks only lifts RGA to 34.2/35.5. RGA's finished answers are also less often correct even when short (<=4096 tokens: 89% vs DSA 97%), so this is not only length extrapolation. 8B at 8192: both indexers fall far below full (RGA 25.4/24.6, DSA 27.1/27.0 vs 41.9); DSA slightly ahead of RGA (67:50 p=.14, 67:43 p=.03). Unclosed code blocks are rare here (4-13 per row), so lenient scoring changes nothing. Short finished answers (<=4096 generated tokens) are correct 100% of the time for full, 84-86% for RGA, 90% for DSA. Reading: neither indexer, trained on GSM8K traces of <=4096 tokens, holds up on long code generation; the 4B DSA indexer is the one exception. Quest p4 at 8192: 21.3 (4B), 8.3 (8B), far below every trained indexer.",
+  "8B": {
+   "Full": {
+    "lcb": "22.2",
+    "mmlupro": "45.4",
+    "ifeval": "83.5",
+    "lcb8k": "41.9"
+   },
+   "RGA>RGA": {
+    "lcb": "19.5, 18.9 (52:25, 58:25; below full)",
+    "mmlupro": "46.9, 46.5 (54:69, 57:68; n.s.)",
+    "ifeval": "81.7, 81.5 (47:37, 41:30; n.s.)",
+    "lcb8k": "25.4, 24.6 (181:16, 182:9; below full)"
+   },
+   "DSA>DSA": {
+    "lcb": "17.8, 17.7 (62:18, 68:23; below full)",
+    "mmlupro": "45.0, 44.8 (69:65, 69:63; n.s.)",
+    "ifeval": "83.2, 81.3 (30:28, 38:26; n.s.)",
+    "lcb8k": "27.1, 27.0 (164:16, 159:10; below full)"
+   },
+   "Quest p4": {
+    "lcb": "6.6 (159:3)",
+    "mmlupro": "26.7 (220:33)",
+    "ifeval": "66.2 (116:22)",
+    "lcb8k": "8.3 (336:0)"
+   }
+  }
+ },
+ "code": {
+  "text": "The user's call (2026-11-25): testing a GSM8K-trained indexer on long code generation asks too much; train on code and test on code. Training prompts: TACO train (shards 0-2), problems dated before May 2023 (LiveCodeBench v6 starts then) and none sharing a 12-word run of text with an LCB problem: 7033 prompts, in the LCB prompt format. Each model's own full-attention generations (greedy, up to 8192 tokens); 4000 traces at up to 8192 tokens. Phase 2 exactly as steps 3-4 (same phase-1 checkpoints, 2000 steps, K 8-16, k-mix, on-policy traces only) except the traces and max length 8192, matching the test length. Diagonal cells, 2 seeds. Test: LiveCodeBench items 0-999 at 8192 tokens, budget A, as in step 6; full attention = 43.1 (4B), 41.9 (8B). Cells: accuracy (seeds 0, 1) and paired counts vs full.",
+  "4B": {
+   "GSM8K, 4096 (step 6)": {
+    "RGA>RGA": "31.8, 32.1 (148:35, 136:26; below full)",
+    "DSA>DSA": "43.5, 43.2 (54:58, 60:61; = full)"
+   },
+   "code v1, buggy (not reliable)": {
+    "RGA>RGA": "40.5, 39.1 (69:43 p=.02, 83:43; below full)",
+    "DSA>DSA": "43.4, 45.0 (55:58, 39:58 p=.07; = full)"
+   },
+   "code v2, bugs fixed, 8192": {
+    "RGA>RGA": "43.7, 43.2 (50:56, 58:59; = full)",
+    "DSA>DSA": "45.1, 46.3 (47:67 p=.07, 32:64 p=.001; = full / above)"
+   }
+  },
+  "8B": {
+   "GSM8K, 4096 (step 6)": {
+    "RGA>RGA": "25.4, 24.6 (181:16, 182:9; below full)",
+    "DSA>DSA": "27.1, 27.0 (164:16, 159:10; below full)"
+   },
+   "code v1, buggy (not reliable)": {
+    "RGA>RGA": "34.9, 33.8 (102:32, 107:26; below full)",
+    "DSA>DSA": "34.8, 36.4 (102:31, 93:38; below full)"
+   },
+   "code v2, bugs fixed, 8192": {
+    "RGA>RGA": "37.0, 39.5 (77:28 p<1e-5, 66:42 p=.03; below full)",
+    "DSA>DSA": "39.9, 39.9 (71:51 p=.09, 72:52 p=.09; = full)"
+   }
+  },
+  "note": "4B v2 (all 4 bugs fixed; 2374 finished code traces; numbers checked by agy against the raw jsonl, 2026-12-01): full 43.1. RGA 43.7/43.2 matches full on both seeds (50:56 p=.63, 58:59 p=1). DSA 45.1/46.3 matches full on seed 0 (47:67 p=.07) and is above it on seed 1 (32:64 p=.001). So at budget A (128 keys/layer) both arms match full and this budget cannot rank them on the headline metric; the fixes lifted 4B RGA from 40.5/39.1 to 43.7/43.2. Head to head, DSA is ahead on seed 1 (RGA:DSA 32:63, p=.002) and not significantly on seed 0 (39:53, p=.18). Caveat found by agy: DSA's edge over full (and over RGA) comes entirely from shorter thinking (about 740 fewer tokens when both finish) and so hitting the 8192 cap less often (unclosed: full 546, RGA 539/535, DSA 503/501). On problems where both full and the sparse model finish thinking, full is ahead of DSA (18:10, 10:7) and level with RGA (7:7, 9:7); accuracy given finished thinking: full 94.9%, RGA 94.8/92.9%, DSA 90.7/92.8%. The same DSA shortening shows in the GSM8K-trained and v1 runs. 8B v2 (budget A = 73 keys/layer; checked by agy, 2026-12-02): full 41.9. DSA 39.9/39.9 matches full under the headline rule (71:51 p=.085, 72:52 p=.088); RGA 37.0/39.5 is below full (77:28 p=2e-6, 66:42 p=.026). The fixes lifted 8B RGA from 34.9/33.8 and DSA from 34.8/36.4. Caveat (agy): neither arm is lossless here. When both full and DSA finish thinking, full is clearly ahead (25:7 p=.002, 24:7 p=.003; accuracy given finished thinking: full 94.8%, DSA 88.1/88.3%, RGA 92.7/91.6%). DSA passes the rule because it thinks ~800-870 tokens shorter and so finishes ~10 more problems than full and 21-54 more than RGA. RGA vs DSA head to head: DSA ahead with RGA seed 0 (38:67, 37:66, p<.01), tie with RGA seed 1 (44:48, 48:52); when both finish, all four pairs lean slightly to RGA (none significant). RGA's seed gap (37.0 vs 39.5) is entirely finishing rate; when both finish the two seeds tie (12:11). v1 history: the v1 rows were produced with 4 bugs found by agy (train W=64 vs eval W=16; RGA target cut to top-16; all-zero-G rows supervised; code traces truncated) and are kept only for the record. Accuracy vs context cap (analysis/cap_curve.py, agy-reviewed; post-hoc from the 8192 runs, greedy decoding; a response counts at cap C if its scored code block ends within C): 4B full / RGA / DSA at 4096: 23.7 / 28.2, 26.9 / 29.6, 30.0; at 6144: 33.3 / 37.0, 36.2 / 39.3, 39.8; at 8192: 43.1 / 43.7, 43.2 / 45.1, 46.3. 8B at 4096: 22.2 / 25.7, 26.4 / 28.3, 27.9; at 6144: 33.2 / 32.7, 33.1 / 34.9, 35.5; at 8192: 41.9 / 37.0, 39.5 / 39.9, 39.9. Sparse arms win clearly at short caps because they finish sooner; the gap closes as the cap grows (8B RGA already below full at 8k), so the 8192 cap flatters the sparse arms (caps above 8k unobserved). DSA leads RGA at every cap 3k-8k (about 1-3 points), but every one of those caps is cap-limited and DSA has no edge when both finish: a conciseness effect (agy). INDEXER ERROR vs OFFLINE SELECTION on code (user request 2026-12-03; analysis/indexer_error.py, sparse_r_check.py; all numbers verified by agy). Teacher-forced, 4B, W=64, sink+W+k keys at every sparse layer. (1) Held-out code traces (125, HumanEval/MBPP style): offline RGA 2.2-3.2x lower KL than the attention-mass oracle (k64: 0.0215 vs 0.0685; k128: 0.0138 vs 0.0311). (2) Real LCB traces (20 closed full-attention outputs, up to 7.4k tokens), KL k64 / k128: offline RGA 0.0268 / 0.0179, attention oracle 0.0847 / 0.0429, code-trained RGA indexer (RRC, RRC2) 0.0699, 0.0688 / 0.0404, 0.0389, code-trained DSA indexer (DDC, DDC2) 0.1062, 0.1088 / 0.0557, 0.0570. So the RGA indexer beats DSA by 28-37% KL and beats the attention-mass oracle; with decode-time (sparse) deep states the lead holds (RRC2 vs DDC2: 0.0724 vs 0.1114 at k64, 0.0402 vs 0.0579 at k128). What both miss: about 56-64% of offline RGA's keys are outside the attention top-k (low attention, but they matter for the output). Middle layers 9-20: both indexers recover 81-86% of offline RGA's high-attention keys but only RGA 11-14% / DSA 8-10% of the low-attention ones; the phase-1 indexer trained directly on offline RGA recovers 26-31% of them, the same on its training traces as on held-out ones. Conclusion: the live LCB gap to DSA is not worse key selection by RGA; the remaining 2.2-2.6x gap of both indexers to offline RGA is the low-attention keys (part of which may need future information offline RGA has). LCB AT 16k (user request 2026-12-03; v3 code checkpoints: train window 64, RGA and DSA top-16 targets, no positive filter; evaluated at W 64, budget A, maxn = ctx = 16384, full re-run at 16k; agy-verified). 4B: accuracy full 57.1, RGA 52.9 / 53.4 (below full, 99:57 p=.001, 100:63 p=.005), DSA 54.6 / 54.6 (85:60 p=.046, 91:66 p=.055; neither arm matches full on both seeds). RGA vs DSA head to head: no pair significant. Accuracy upon completion (finished thinking): full 91.1%, RGA 90.6 / 90.2%, DSA 88.5 / 87.5%; when both full and the row finish, full-only : row-only correct = RGA 17:6, 16:4, DSA 24:5, 26:6. Unfinished: full 373, RGA 416 / 408, DSA 383 / 376; of these, verbatim loops: full 232, RGA 102 / 98, DSA 25 / 16. Accuracy by cap from the same run: 4096 full 23.5 / RGA 26.1, 27.0 / DSA 29.3, 28.5; 8192 41.8 / 41.4, 42.0 / 44.9, 45.0; 12288 52.3 / 49.4, 49.2 / 52.3, 51.9; 16384 57.1 / 52.9, 53.4 / 54.6, 54.6 (sparse ahead at short caps, full ahead at 12-16k). Beyond the 8k training length (problems finishing at 8k-16k tokens; agy): RGA finishes more of them than DSA (137 / 144 vs 123 / 135) and keeps full's accuracy on them (full 74.3%, RGA 73.7 / 72.2%, DSA 66.7 / 61.5%). (Caveat: each arm's long finishes are a different set of problems, so this is not a paired comparison; pooled over seeds an unpaired two-proportion test gives p = .024 (RGA 205/281 vs DSA 165/258), which is optimistic. Script: analysis/beyond_train_len.py.) RGA's finishing gap to DSA comes with 4-6x more verbatim loops; DSA has more non-looping long runs that time out. 8B at 16k (agy-verified): accuracy full 59.5, RGA 52.2 / 52.4 (115:42, 113:42 vs full; below), DSA 49.5 / 48.8 (137:37, 144:37; below). RGA beats DSA head to head on all four seed pairings: 75:48 p=.019, 89:53 p=.003, 88:54 p=.005, 80:51 p=.014 (first significant RGA > DSA accuracy result on code). When both finish, RGA vs DSA 35:6, 51:10, 46:9, 42:7 (p<1e-5). Accuracy upon completion: full 90.4%, RGA 89.8 / 91.3%, DSA 83.1 / 81.1%; vs full when both finish RGA 20:5, 21:5, DSA 51:5, 64:6. Finishing beyond the 8k training length: full 209 at 76.1%, RGA 140 / 143 at 72.9 / 79.0%, DSA 127 / 134 at 52.0 / 50.7%. Unfinished: full 342, RGA 419 / 426, DSA 404 / 398 (loops 168, 48 / 49, 15 / 21). By cap: 4096 full 22.3 / RGA 24.8, 25.2 / DSA 28.6, 28.8; 8192 42.5 / 41.2, 39.9 / 42.2, 40.7; 12288 53.3 / 48.6, 48.8 / 48.4, 46.9; 16384 59.5 / 52.2, 52.4 / 49.5, 48.8. So on 8B the 8k cap hid an RGA advantage: DSA's edge at short caps (it finishes sooner) turns into a clear RGA lead at 16k, driven by better answers when finished, especially on long solutions. Caveat: the DSA arm here uses the user's top-16 attention-mass target (v3); standard DSA (DeepSeek-V3.2) trains on the full attention distribution, which may do better, so this result is RGA vs top-16 DSA; RGA vs full-distribution DSA at 16k is not yet tested.",
+  "sweep_text": "NOT RELIABLE (produced with the 4 bugs above; sweep stopped 2026-11-30 at 8B RGA kb1024). The user's choice (2026-11-29): the headline metric (fewest keys/layer matching full; both seeds, paired sign test p >= 0.05) on code. Each method starts at budget A and moves along a fixed ladder, up while below full and down while matching, and stops once settled. Cells: accuracy (seeds 0, 1), paired counts vs full; '-' = not needed by the stop rule. Full = 43.1 (4B), 41.9 (8B).",
+  "sweep_rows": [
+   [
+    "4B",
+    "k32+kb128",
+    "83",
+    "-",
+    "40.2, 39.2 (76:47, 78:39; below)"
+   ],
+   [
+    "4B",
+    "k32+kb192",
+    "105",
+    "-",
+    "42.9, 43.8 (56:54, 52:59; match)"
+   ],
+   [
+    "4B",
+    "k32+kb256 (A)",
+    "128",
+    "40.5, 39.1 (69:43, 83:43; below)",
+    "43.4, 45.0 (55:58, 39:58; match)"
+   ],
+   [
+    "4B",
+    "k32+kb384",
+    "173",
+    "41.9, 41.8 (58:46, 65:52; match)",
+    "-"
+   ],
+   [
+    "4B",
+    "min keys",
+    "",
+    "173",
+    "105"
+   ],
+   [
+    "8B",
+    "k16+kb128 (A)",
+    "73",
+    "34.9, 33.8 (102:32, 107:26; below)",
+    "34.8, 36.4 (102:31, 93:38; below)"
+   ],
+   [
+    "8B",
+    "k16+kb256",
+    "118",
+    "running",
+    "pending"
+   ]
+  ]
+ },
+ "p2v2": {
+  "text": "Step 4 re-run (2026-12-02, user's option A): the table above is v1, trained with the bugs agy found (train window 64 vs eval 16; RGA target cut to 16 keys; all-zero-G rows supervised). v2 re-runs phase 2 from the same W=64 phase-1 checkpoints with --train_W 16 for all runs and --target_k 128 --pos_target for RGA phase 2; everything else identical (data, steps, seeds, budget A, full rows reused). All numbers checked by agy against the raw outputs.",
+  "4B": {
+   "RGA>RGA": {
+    "gsm": "84.2, 84.4 (61:32, 58:31; p<.01, below)",
+    "math": "53.8, 54.1 (51:66, 46:64; = full)"
+   },
+   "RGA>DSA": {
+    "gsm": "87.2 (31:32; = full)",
+    "math": "49.8 (62:37; p=.015, below)"
+   },
+   "DSA>RGA": {
+    "gsm": "84.9 (60:38; p=.033, below)",
+    "math": "51.8 (63:58; = full)"
+   },
+   "DSA>DSA": {
+    "gsm": "86.2, 87.7 (42:33, 33:39; = full)",
+    "math": "50.4, 52.0 (60:41 p=.07, 54:51; = full)"
+   }
+  },
+  "8B": {
+   "RGA>RGA": {
+    "gsm": "84.3, 84.2 (62:32, 64:33; p<.01, below)",
+    "math": "49.2, 49.3 (68:62, 60:55; = full)"
+   },
+   "RGA>DSA": {
+    "gsm": "87.9 (35:41; = full)",
+    "math": "48.8 (67:57; = full)"
+   },
+   "DSA>RGA": {
+    "gsm": "79.1 (105:23; p<1e-12, below)",
+    "math": "39.0 (138:30; p<1e-16, below)"
+   },
+   "DSA>DSA": {
+    "gsm": "86.2, 87.9 (41:30, 33:39; = full)",
+    "math": "47.3, 46.7 (71:46 p=.026, 75:44 p=.006; below)"
+   }
+  },
+  "note": "4B (full: GSM8K 87.1, MATH 52.3). The phase-2 objective decides (RD ~ DD, DR ~ RR). GSM8K: RGA phase 2 is below full on all three runs, DSA phase 2 matches; head to head DSA ahead (31:51 p=.035, 31:64 p<.001). The whole RGA deficit is unfinished outputs (when both finish: no difference), and these are mostly verbatim repetition loops: among unfinished outputs, loops (>=3 copies or >=250 identical chars) full 30/92, RGA 53/121, 54/119, DSA 8/104, 0/93. RGA's GSM8K outputs that finish are slightly shorter than DSA's. MATH: both diagonals match full; head to head RGA ahead (74:40 p=.002, 66:45 p=.057; cross pairs 79:42 p<.001, 67:49 p=.11), also when both finish (33:14 p=.008 on seed 0). v1 to v2: RGA phase 2 about unchanged (GSM8K 84.6 -> 84.5 mean; MATH +1.0/+0.6, DR0 -2.7 p=.014); DSA phase 2 up on all 6 evals (+0.4 to +2.0, none individually p<.05), consistent with train_W 16 being its only change. Loop rates on other sets: DSA loops far less than full everywhere (LCB 4B: full 118, RGA 38/45, DSA 10/14; 8B: 86, 16/15, 8/7; MATH v1: 14, 9/9, 2/2). Plan for RGA's loops: analysis/plan_rga_loops.md. Min-key sweeps (step 5, stage A2) follow after 8B. 8B (full: GSM8K 87.3, MATH 49.8; checked by agy): the fixes made RGA phase 2 WORSE on all 6 8B evaluations (each p<.05 vs its v1 self): GSM8K RR 86.9/87.4 -> 84.3/84.2 (now below full; repetition loops up 2-4x and worse accuracy when both finish), MATH RR 52.3/51.5 -> 49.2/49.3 (still = full), DR0 -4.8 / -5.1. DSA phase 2 improved on 12 of 12 evals across both models (train_W 16 is its only change): 8B MATH DD 45.2/46.4 -> 47.3/46.7 (still below full), RD0 44.2 -> 48.8. 8B MATH head to head RGA still ahead of DSA (70:51 p=.10, 75:49 p=.024; cross 73:48 p=.029, 62:42 p=.062), all from finishing more problems (tied when both finish). agy's prime suspect for the 8B RGA regression: --target_k 128 (the v1 'bug' of a top-16 target matched 8B's k=16 budget; at 128 the rank-decay target puts 37% of mass on ranks 16-127); second: train_W 16. An ablation (chain_ab8b.sh: one 8B run undoing each change, ~4 h, agy-approved) is ready and waits for the user's decision, as does step 5. V3 (user's settings 2026-12-03: train AND eval window 64, RGA target top-16 = the v1 RGA checkpoints, DSA target top-16 attention mass (retrained), no positive filter; keys/layer at budget A = 176 on 4B, +48 window vs v1/v2). 4B, agy-verified. GSM8K: full 87.1; RGA 85.0 / 83.1 (52:31 p=.03, 67:27 p<1e-4; below), DSA 86.4 / 86.2 (= full), RD0 86.0, DR0 84.7; RGA vs DSA 37:51, 25:56 (p<.001). RGA still loses only through verbatim loops (strict loops RGA 27 / 35 vs DSA 4 / 9, full 12; when both finish RGA is level with full). MATH: everything matches full (52.3): RGA 52.4 / 54.1, DSA 51.4 / 51.0, DR0 54.1, RD0 50.6; RGA vs DSA favours RGA on all pairs (55:45, 63:32 p=.002, 56:42, 62:35 p=.008), also when both finish. 8B v3 (120.5 keys/layer at A; agy-verified): only RGA matches full on both seeds on both benchmarks. GSM8K: full 87.3; RGA 85.4 / 86.3 (53:34 p=.053, 41:31 p=.29; = full), DSA 84.6 / 85.2 (50:23 p=.002, 49:28 p=.022; below), RD0 86.0, DR0 84.6; RGA vs DSA leans RGA on all pairs (48:40, 44:33, 42:40, 47:30 p=.07), loops now like full's. MATH: full 49.8; RGA 50.7 / 50.8 (= full, numerically above), DSA 47.1 / 48.7 (p=.015, .33; fails on seed 0), RD0 46.6 (p=.002); RGA vs DSA 69:33 (p<.001), 66:45 (p=.057), 65:45 (p=.07), 75:38 (p<.001). Caveat for all v3 comparisons: the DSA arm uses the user's top-16 attention-mass target; standard DSA trains on the full attention distribution (v1/v2 DSA rows), so v3 compares RGA with top-16 DSA. STEP 5 v3, 4B (min-key sweep at W 64, keys/layer incl. sink + 64 window; agy-verified): headline min keys (both seeds p>=.05 vs full): MATH RGA 153 vs DSA 176 (addendum rung at 153 keys added after the ladder, between the pre-set 176 and 131: RGA 52.5 / 52.4 = full, DSA 48.8 / 49.9 below, p=.0007 / .021; RGA vs DSA at 153: 69:32, 66:41, 60:34, 76:40, all p<.02); both arms fail at 131 on seed 0; GSM8K RGA none <=176, DSA 176. Below the minimum RGA degrades far more slowly on MATH: RGA vs DSA accuracy 131 keys 49.5/51.5 vs 47.1/48.2 (66:42, 70:37), 98 keys 47.5/47.3 vs 43.0/43.8 (p<.003), 87 keys 43.2/43.9 vs 36.4/36.1 (p<1e-7), 76 keys 40.3/42.3 vs 30.6/30.3 (p<1e-13), 69 keys 34.9/34.6 vs 20.8/20.5 (169:28, 177:36; p<1e-22). GSM8K: DSA ahead at 98 keys (49:76, 48:76; p<.02), RGA ahead at 76 keys (74.6/77.0 vs 64.4/64.7; p<1e-11). Window baseline at A (fixed code): 0.0% on both, every answer unfinished: genuine (with sparse prefill the question and the <think> tag fall out of the window; agy inspected outputs). STEP 5 v3, 8B (agy-verified): headline min keys/layer (both seeds p>=.05 vs full): MATH RGA 120.5 vs DSA 153; GSM8K RGA 120.5 vs DSA 153 (caveat: at 153 RGA seed 0 is borderline, p=.047, so RGA's GSM8K curve is not monotonic). RGA vs DSA on MATH favours RGA at every rung, significant on both seeds at <=98 keys (69 keys: 132:37 p<1e-12, 124:46 p<1e-8). GSM8K: no significant difference at 98-177 keys, RGA clearly ahead at 76 (133:58, 138:54; p<1e-7). Oddities: uniform k=112 (177 keys) is worse than the per-layer budgets 120.5 and 153 for both arms (the middle layers 9-20 need the larger budget); k8+kb32 (82 keys) beats k16+kb32 (87 keys) on both arms. Window baseline 0.0%. All v3 comparisons are against top-16 DSA (see caveat above). 8B upper rungs (153, 177 keys) added so DSA can be bracketed."
+ }
+}

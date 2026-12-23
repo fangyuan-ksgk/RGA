@@ -1,0 +1,11 @@
+row   acc   closed  acc|closed  median_ngen(closed)  mean_ngen(all)
+full  0.595    658  0.904        5753              9674
+RRC0  0.522    581  0.898        4338              9757
+DDC0  0.495    596  0.831        3758              9314
+RRC1  0.524    574  0.913        4264              9834
+DDC1  0.488    602  0.811        3670              9332
+RGA vs DSA head to head (RGA-only : DSA-only correct):
+  RRC0 vs DDC0: 75:48 p=0.0187
+  RRC1 vs DDC1: 89:53 p=0.00317
+  RRC0 vs DDC1: 88:54 p=0.00543
+  RRC1 vs DDC0: 80:51 p=0.0141

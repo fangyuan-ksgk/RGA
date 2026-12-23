@@ -1,0 +1,22 @@
+RRC0 below 69:43 p=0.0178
+RRC1 below 83:43 p=0.000464
+4B R kb384
+RRC0 match 58:46 p=0.281
+RRC1 match 65:52 p=0.267
+DDC0 match 55:58 p=0.851
+DDC1 match 39:58 p=0.0671
+4B D kb192
+DDC0 match 56:54 p=0.924
+DDC1 match 52:59 p=0.569
+4B D kb128
+DDC0 below 76:47 p=0.0113
+DDC1 below 78:39 p=0.000396
+RRC0 below 102:32 p=1.04e-09
+RRC1 below 107:26 p=7.24e-13
+8B R kb256
+RRC0 below 74:50 p=0.0384
+RRC1 below 79:51 p=0.0175
+8B R kb512
+RRC0 below 78:51 p=0.0217
+RRC1 match 64:49 p=0.188
+8B R kb1024

@@ -1,0 +1,76 @@
+
+===== k=64  traces=125  (W=64; keys/layer = 1 + W + k)
+KL per token (mean over traces): rga 0.0215  attn 0.0685  P1R 0.2539  P1D 0.3483  RR 0.0637  DD 0.0879  RRC 0.0567  DDC 0.0830  RRC2 0.0552  DDC2 0.0846
+KL, token-weighted:              rga 0.0234  attn 0.0756  P1R 0.2394  P1D 0.3245  RR 0.0695  DD 0.0956  RRC 0.0615  DDC 0.0910  RRC2 0.0610  DDC2 0.0934
+argmax agreement:               rga 0.9669  attn 0.9386  P1R 0.8870  P1D 0.8568  RR 0.9392  DD 0.9319  RRC 0.9428  DDC 0.9344  RRC2 0.9445  DDC2 0.9335
+
+recall of offline-RGA keys / of attention top-64 keys, by layer group
+  P1R   L2-8 0.511/0.400   L9-20 0.416/0.374   L21+ 0.335/0.285
+  P1D   L2-8 0.468/0.435   L9-20 0.349/0.319   L21+ 0.288/0.257
+  RR    L2-8 0.407/0.605   L9-20 0.470/0.669   L21+ 0.403/0.621
+  DD    L2-8 0.399/0.664   L9-20 0.451/0.717   L21+ 0.411/0.695
+  RRC   L2-8 0.390/0.634   L9-20 0.472/0.714   L21+ 0.403/0.676
+  DDC   L2-8 0.383/0.722   L9-20 0.460/0.770   L21+ 0.409/0.758
+  RRC2  L2-8 0.386/0.644   L9-20 0.468/0.718   L21+ 0.400/0.680
+  DDC2  L2-8 0.377/0.725   L9-20 0.456/0.762   L21+ 0.405/0.763
+
+offline-RGA keys vs the attention-mass oracle (what RGA picks):
+  R      (query,key) pairs per trace-layer  155850 | prompt 0.21 | 64-127 0.15 128-511 0.35 512-2047 0.39 2048+ 0.11 | not in attn top-k 0.62
+offline-RGA keys MISSED by each checkpoint (all layers):
+  P1R    (query,key) pairs per trace-layer   99493 | prompt 0.19 | 64-127 0.12 128-511 0.33 512-2047 0.42 2048+ 0.14 | not in attn top-k 0.72
+  P1D    (query,key) pairs per trace-layer  106608 | prompt 0.19 | 64-127 0.11 128-511 0.33 512-2047 0.43 2048+ 0.13 | not in attn top-k 0.71
+  RR     (query,key) pairs per trace-layer   95231 | prompt 0.18 | 64-127 0.11 128-511 0.33 512-2047 0.43 2048+ 0.13 | not in attn top-k 0.87
+  DD     (query,key) pairs per trace-layer   96299 | prompt 0.20 | 64-127 0.09 128-511 0.32 512-2047 0.45 2048+ 0.14 | not in attn top-k 0.89
+  RRC    (query,key) pairs per trace-layer   95420 | prompt 0.19 | 64-127 0.11 128-511 0.33 512-2047 0.43 2048+ 0.13 | not in attn top-k 0.89
+  DDC    (query,key) pairs per trace-layer   96242 | prompt 0.20 | 64-127 0.09 128-511 0.32 512-2047 0.45 2048+ 0.14 | not in attn top-k 0.91
+  RRC2   (query,key) pairs per trace-layer   96055 | prompt 0.19 | 64-127 0.10 128-511 0.33 512-2047 0.44 2048+ 0.13 | not in attn top-k 0.89
+  DDC2   (query,key) pairs per trace-layer   97078 | prompt 0.20 | 64-127 0.08 128-511 0.32 512-2047 0.46 2048+ 0.14 | not in attn top-k 0.91
+pair-weighted recall of offline-RGA keys (all layers): P1R 0.362  P1D 0.316  RR 0.389  DD 0.382  RRC 0.388  DDC 0.382  RRC2 0.384  DDC2 0.377
+middle layers 9-20 only (agy): R vs attention, then keys missed by each checkpoint
+  R      (query,key) pairs per trace-layer  155850 | prompt 0.21 | 64-127 0.15 128-511 0.35 512-2047 0.39 2048+ 0.11 | not in attn top-k 0.58
+  P1R    (query,key) pairs per trace-layer   96913 | prompt 0.19 | 64-127 0.12 128-511 0.33 512-2047 0.42 2048+ 0.14 | not in attn top-k 0.69
+  P1D    (query,key) pairs per trace-layer  105875 | prompt 0.19 | 64-127 0.11 128-511 0.34 512-2047 0.42 2048+ 0.13 | not in attn top-k 0.66
+  RR     (query,key) pairs per trace-layer   88930 | prompt 0.19 | 64-127 0.10 128-511 0.32 512-2047 0.44 2048+ 0.14 | not in attn top-k 0.86
+  DD     (query,key) pairs per trace-layer   92016 | prompt 0.21 | 64-127 0.08 128-511 0.30 512-2047 0.47 2048+ 0.15 | not in attn top-k 0.87
+  RRC    (query,key) pairs per trace-layer   88430 | prompt 0.19 | 64-127 0.10 128-511 0.32 512-2047 0.45 2048+ 0.14 | not in attn top-k 0.88
+  DDC    (query,key) pairs per trace-layer   90527 | prompt 0.21 | 64-127 0.08 128-511 0.31 512-2047 0.47 2048+ 0.15 | not in attn top-k 0.90
+  RRC2   (query,key) pairs per trace-layer   89175 | prompt 0.19 | 64-127 0.09 128-511 0.32 512-2047 0.45 2048+ 0.14 | not in attn top-k 0.88
+  DDC2   (query,key) pairs per trace-layer   91386 | prompt 0.21 | 64-127 0.07 128-511 0.31 512-2047 0.47 2048+ 0.15 | not in attn top-k 0.89
+
+===== k=128  traces=125  (W=64; keys/layer = 1 + W + k)
+KL per token (mean over traces): rga 0.0138  attn 0.0311  P1R 0.1441  P1D 0.2054  RR 0.0332  DD 0.0432  RRC 0.0295  DDC 0.0392  RRC2 0.0281  DDC2 0.0398
+KL, token-weighted:              rga 0.0156  attn 0.0361  P1R 0.1429  P1D 0.1937  RR 0.0382  DD 0.0495  RRC 0.0338  DDC 0.0452  RRC2 0.0326  DDC2 0.0460
+argmax agreement:               rga 0.9737  attn 0.9584  P1R 0.9209  P1D 0.9014  RR 0.9570  DD 0.9527  RRC 0.9593  DDC 0.9548  RRC2 0.9608  DDC2 0.9548
+
+recall of offline-RGA keys / of attention top-128 keys, by layer group
+  P1R   L2-8 0.575/0.471   L9-20 0.514/0.479   L21+ 0.442/0.399
+  P1D   L2-8 0.563/0.502   L9-20 0.478/0.461   L21+ 0.417/0.398
+  RR    L2-8 0.497/0.654   L9-20 0.563/0.728   L21+ 0.497/0.680
+  DD    L2-8 0.493/0.706   L9-20 0.552/0.770   L21+ 0.509/0.747
+  RRC   L2-8 0.480/0.675   L9-20 0.566/0.765   L21+ 0.500/0.726
+  DDC   L2-8 0.476/0.758   L9-20 0.558/0.814   L21+ 0.507/0.800
+  RRC2  L2-8 0.477/0.688   L9-20 0.564/0.773   L21+ 0.498/0.734
+  DDC2  L2-8 0.470/0.760   L9-20 0.555/0.806   L21+ 0.504/0.802
+
+offline-RGA keys vs the attention-mass oracle (what RGA picks):
+  R      (query,key) pairs per trace-layer  308316 | prompt 0.17 | 64-127 0.15 128-511 0.37 512-2047 0.38 2048+ 0.10 | not in attn top-k 0.53
+offline-RGA keys MISSED by each checkpoint (all layers):
+  P1R    (query,key) pairs per trace-layer  170255 | prompt 0.14 | 64-127 0.11 128-511 0.34 512-2047 0.42 2048+ 0.13 | not in attn top-k 0.66
+  P1D    (query,key) pairs per trace-layer  176686 | prompt 0.14 | 64-127 0.09 128-511 0.33 512-2047 0.45 2048+ 0.13 | not in attn top-k 0.66
+  RR     (query,key) pairs per trace-layer  161950 | prompt 0.14 | 64-127 0.10 128-511 0.34 512-2047 0.44 2048+ 0.12 | not in attn top-k 0.84
+  DD     (query,key) pairs per trace-layer  162192 | prompt 0.16 | 64-127 0.08 128-511 0.31 512-2047 0.47 2048+ 0.14 | not in attn top-k 0.86
+  RRC    (query,key) pairs per trace-layer  162053 | prompt 0.14 | 64-127 0.10 128-511 0.33 512-2047 0.44 2048+ 0.12 | not in attn top-k 0.86
+  DDC    (query,key) pairs per trace-layer  162534 | prompt 0.15 | 64-127 0.08 128-511 0.32 512-2047 0.47 2048+ 0.14 | not in attn top-k 0.89
+  RRC2   (query,key) pairs per trace-layer  162735 | prompt 0.14 | 64-127 0.09 128-511 0.33 512-2047 0.45 2048+ 0.13 | not in attn top-k 0.86
+  DDC2   (query,key) pairs per trace-layer  163813 | prompt 0.15 | 64-127 0.07 128-511 0.32 512-2047 0.47 2048+ 0.14 | not in attn top-k 0.89
+pair-weighted recall of offline-RGA keys (all layers): P1R 0.448  P1D 0.427  RR 0.475  DD 0.474  RRC 0.474  DDC 0.473  RRC2 0.472  DDC2 0.469
+middle layers 9-20 only (agy): R vs attention, then keys missed by each checkpoint
+  R      (query,key) pairs per trace-layer  308316 | prompt 0.17 | 64-127 0.15 128-511 0.37 512-2047 0.38 2048+ 0.10 | not in attn top-k 0.49
+  P1R    (query,key) pairs per trace-layer  163885 | prompt 0.14 | 64-127 0.11 128-511 0.33 512-2047 0.42 2048+ 0.13 | not in attn top-k 0.63
+  P1D    (query,key) pairs per trace-layer  173325 | prompt 0.14 | 64-127 0.10 128-511 0.33 512-2047 0.44 2048+ 0.13 | not in attn top-k 0.62
+  RR     (query,key) pairs per trace-layer  148507 | prompt 0.14 | 64-127 0.10 128-511 0.32 512-2047 0.45 2048+ 0.13 | not in attn top-k 0.83
+  DD     (query,key) pairs per trace-layer  152469 | prompt 0.17 | 64-127 0.07 128-511 0.30 512-2047 0.48 2048+ 0.15 | not in attn top-k 0.85
+  RRC    (query,key) pairs per trace-layer  147295 | prompt 0.15 | 64-127 0.10 128-511 0.32 512-2047 0.45 2048+ 0.13 | not in attn top-k 0.86
+  DDC    (query,key) pairs per trace-layer  150208 | prompt 0.16 | 64-127 0.07 128-511 0.30 512-2047 0.48 2048+ 0.15 | not in attn top-k 0.88
+  RRC2   (query,key) pairs per trace-layer  148081 | prompt 0.15 | 64-127 0.08 128-511 0.32 512-2047 0.46 2048+ 0.14 | not in attn top-k 0.86
+  DDC2   (query,key) pairs per trace-layer  151485 | prompt 0.16 | 64-127 0.06 128-511 0.30 512-2047 0.49 2048+ 0.15 | not in attn top-k 0.87

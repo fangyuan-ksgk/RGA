@@ -1,0 +1,78 @@
+
+===== k=16  traces=97  (W=64; keys/layer = 1 + W + k)
+KL per token (mean over traces): rga 0.1021  attn 0.2155  RRA 0.1530  DDA 0.2606  LG16a 0.4409  LG16b 0.7671
+KL, token-weighted:              rga 0.0966  attn 0.2387  RRA 0.1711  DDA 0.2892  LG16a 0.4222  LG16b 0.7289
+argmax agreement:               rga 0.9625  attn 0.9331  RRA 0.9349  DDA 0.9280  LG16a 0.8764  LG16b 0.8187
+
+recall of offline-RGA keys / of attention top-16 keys, by layer group
+  RRA   L2-8 0.287/0.638   L9-20 0.293/0.645   L21+ 0.256/0.623
+  DDA   L2-8 0.289/0.777   L9-20 0.295/0.754   L21+ 0.265/0.726
+  LG16a L2-8 0.199/0.181   L9-20 0.175/0.183   L21+ 0.143/0.170
+  LG16b L2-8 0.037/0.023   L9-20 0.062/0.065   L21+ 0.072/0.091
+
+offline-RGA keys vs the attention-mass oracle (what RGA picks):
+  R      (query,key) pairs per trace-layer    6956 | prompt 0.62 | 64-127 0.18 128-511 0.53 512-2047 0.28 2048+ 0.02 | not in attn top-k 0.74
+offline-RGA keys MISSED by each checkpoint (all layers):
+  RRA    (query,key) pairs per trace-layer    5200 | prompt 0.63 | 64-127 0.15 128-511 0.53 512-2047 0.31 2048+ 0.02 | not in attn top-k 0.92
+  DDA    (query,key) pairs per trace-layer    5154 | prompt 0.63 | 64-127 0.14 128-511 0.53 512-2047 0.31 2048+ 0.02 | not in attn top-k 0.95
+  LG16a  (query,key) pairs per trace-layer    5869 | prompt 0.62 | 64-127 0.17 128-511 0.53 512-2047 0.29 2048+ 0.02 | not in attn top-k 0.78
+  LG16b  (query,key) pairs per trace-layer    6587 | prompt 0.61 | 64-127 0.17 128-511 0.53 512-2047 0.28 2048+ 0.02 | not in attn top-k 0.75
+pair-weighted recall of offline-RGA keys (all layers): RRA 0.252  DDA 0.259  LG16a 0.156  LG16b 0.053
+middle layers 9-20 only (agy): R vs attention, then keys missed by each checkpoint
+  R      (query,key) pairs per trace-layer    6956 | prompt 0.62 | 64-127 0.18 128-511 0.53 512-2047 0.28 2048+ 0.02 | not in attn top-k 0.73
+  RRA    (query,key) pairs per trace-layer    5114 | prompt 0.63 | 64-127 0.14 128-511 0.52 512-2047 0.32 2048+ 0.02 | not in attn top-k 0.91
+  DDA    (query,key) pairs per trace-layer    5088 | prompt 0.64 | 64-127 0.13 128-511 0.52 512-2047 0.33 2048+ 0.02 | not in attn top-k 0.94
+  LG16a  (query,key) pairs per trace-layer    5806 | prompt 0.62 | 64-127 0.17 128-511 0.52 512-2047 0.29 2048+ 0.02 | not in attn top-k 0.77
+  LG16b  (query,key) pairs per trace-layer    6581 | prompt 0.61 | 64-127 0.17 128-511 0.53 512-2047 0.28 2048+ 0.02 | not in attn top-k 0.74
+
+===== k=32  traces=97  (W=64; keys/layer = 1 + W + k)
+KL per token (mean over traces): rga 0.0402  attn 0.1172  RRA 0.0986  DDA 0.1474  LG16a 0.3064  LG16b 0.6189
+KL, token-weighted:              rga 0.0381  attn 0.1402  RRA 0.1170  DDA 0.1767  LG16a 0.2983  LG16b 0.5902
+argmax agreement:               rga 0.9787  attn 0.9515  RRA 0.9536  DDA 0.9477  LG16a 0.9037  LG16b 0.8466
+
+recall of offline-RGA keys / of attention top-32 keys, by layer group
+  RRA   L2-8 0.349/0.667   L9-20 0.417/0.713   L21+ 0.348/0.677
+  DDA   L2-8 0.354/0.751   L9-20 0.420/0.779   L21+ 0.359/0.746
+  LG16a L2-8 0.269/0.229   L9-20 0.256/0.251   L21+ 0.212/0.225
+  LG16b L2-8 0.070/0.051   L9-20 0.110/0.112   L21+ 0.121/0.136
+
+offline-RGA keys vs the attention-mass oracle (what RGA picks):
+  R      (query,key) pairs per trace-layer   13912 | prompt 0.60 | 64-127 0.20 128-511 0.53 512-2047 0.26 2048+ 0.02 | not in attn top-k 0.66
+offline-RGA keys MISSED by each checkpoint (all layers):
+  RRA    (query,key) pairs per trace-layer    9140 | prompt 0.61 | 64-127 0.15 128-511 0.53 512-2047 0.30 2048+ 0.02 | not in attn top-k 0.90
+  DDA    (query,key) pairs per trace-layer    9045 | prompt 0.62 | 64-127 0.14 128-511 0.53 512-2047 0.31 2048+ 0.02 | not in attn top-k 0.93
+  LG16a  (query,key) pairs per trace-layer   10786 | prompt 0.60 | 64-127 0.18 128-511 0.52 512-2047 0.28 2048+ 0.02 | not in attn top-k 0.72
+  LG16b  (query,key) pairs per trace-layer   12631 | prompt 0.59 | 64-127 0.19 128-511 0.53 512-2047 0.27 2048+ 0.02 | not in attn top-k 0.68
+pair-weighted recall of offline-RGA keys (all layers): RRA 0.343  DDA 0.350  LG16a 0.225  LG16b 0.092
+middle layers 9-20 only (agy): R vs attention, then keys missed by each checkpoint
+  R      (query,key) pairs per trace-layer   13912 | prompt 0.60 | 64-127 0.20 128-511 0.53 512-2047 0.26 2048+ 0.02 | not in attn top-k 0.62
+  RRA    (query,key) pairs per trace-layer    8597 | prompt 0.61 | 64-127 0.14 128-511 0.52 512-2047 0.32 2048+ 0.02 | not in attn top-k 0.89
+  DDA    (query,key) pairs per trace-layer    8564 | prompt 0.63 | 64-127 0.12 128-511 0.52 512-2047 0.34 2048+ 0.02 | not in attn top-k 0.92
+  LG16a  (query,key) pairs per trace-layer   10561 | prompt 0.60 | 64-127 0.18 128-511 0.52 512-2047 0.28 2048+ 0.02 | not in attn top-k 0.68
+  LG16b  (query,key) pairs per trace-layer   12591 | prompt 0.59 | 64-127 0.19 128-511 0.53 512-2047 0.27 2048+ 0.02 | not in attn top-k 0.65
+
+===== k=64  traces=97  (W=64; keys/layer = 1 + W + k)
+KL per token (mean over traces): rga 0.0279  attn 0.0518  RRA 0.0474  DDA 0.0687  LG16a 0.1921  LG16b 0.4478
+KL, token-weighted:              rga 0.0280  attn 0.0695  RRA 0.0648  DDA 0.0928  LG16a 0.1915  LG16b 0.4361
+argmax agreement:               rga 0.9811  attn 0.9686  RRA 0.9690  DDA 0.9645  LG16a 0.9284  LG16b 0.8758
+
+recall of offline-RGA keys / of attention top-64 keys, by layer group
+  RRA   L2-8 0.437/0.706   L9-20 0.530/0.769   L21+ 0.448/0.730
+  DDA   L2-8 0.441/0.738   L9-20 0.530/0.793   L21+ 0.453/0.763
+  LG16a L2-8 0.351/0.304   L9-20 0.352/0.345   L21+ 0.304/0.306
+  LG16b L2-8 0.136/0.117   L9-20 0.192/0.193   L21+ 0.203/0.212
+
+offline-RGA keys vs the attention-mass oracle (what RGA picks):
+  R      (query,key) pairs per trace-layer   27824 | prompt 0.57 | 64-127 0.21 128-511 0.53 512-2047 0.24 2048+ 0.01 | not in attn top-k 0.57
+offline-RGA keys MISSED by each checkpoint (all layers):
+  RRA    (query,key) pairs per trace-layer   15646 | prompt 0.59 | 64-127 0.15 128-511 0.53 512-2047 0.30 2048+ 0.02 | not in attn top-k 0.87
+  DDA    (query,key) pairs per trace-layer   15544 | prompt 0.59 | 64-127 0.14 128-511 0.53 512-2047 0.31 2048+ 0.02 | not in attn top-k 0.89
+  LG16a  (query,key) pairs per trace-layer   19253 | prompt 0.57 | 64-127 0.19 128-511 0.52 512-2047 0.27 2048+ 0.02 | not in attn top-k 0.64
+  LG16b  (query,key) pairs per trace-layer   23414 | prompt 0.55 | 64-127 0.20 128-511 0.53 512-2047 0.26 2048+ 0.02 | not in attn top-k 0.60
+pair-weighted recall of offline-RGA keys (all layers): RRA 0.438  DDA 0.441  LG16a 0.308  LG16b 0.159
+middle layers 9-20 only (agy): R vs attention, then keys missed by each checkpoint
+  R      (query,key) pairs per trace-layer   27824 | prompt 0.57 | 64-127 0.21 128-511 0.53 512-2047 0.24 2048+ 0.01 | not in attn top-k 0.51
+  RRA    (query,key) pairs per trace-layer   14196 | prompt 0.59 | 64-127 0.14 128-511 0.52 512-2047 0.32 2048+ 0.02 | not in attn top-k 0.86
+  DDA    (query,key) pairs per trace-layer   14208 | prompt 0.60 | 64-127 0.13 128-511 0.52 512-2047 0.34 2048+ 0.02 | not in attn top-k 0.88
+  LG16a  (query,key) pairs per trace-layer   18665 | prompt 0.57 | 64-127 0.19 128-511 0.52 512-2047 0.27 2048+ 0.02 | not in attn top-k 0.60
+  LG16b  (query,key) pairs per trace-layer   23247 | prompt 0.55 | 64-127 0.20 128-511 0.53 512-2047 0.26 2048+ 0.02 | not in attn top-k 0.56

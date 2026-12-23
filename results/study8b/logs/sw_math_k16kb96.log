@@ -1,0 +1,72 @@
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+batch 0 RR0: 64 problems, 217240 tokens, 75s
+batch 0 DD0: 64 problems, 228292 tokens, 68s
+batch 0 RR1: 64 problems, 216710 tokens, 67s
+batch 0 DD1: 64 problems, 224574 tokens, 68s
+batch 1 RR0: 64 problems, 193170 tokens, 67s
+batch 1 DD0: 64 problems, 200751 tokens, 70s
+batch 1 RR1: 64 problems, 193090 tokens, 67s
+batch 1 DD1: 64 problems, 203818 tokens, 67s
+batch 2 RR0: 64 problems, 190035 tokens, 68s
+batch 2 DD0: 64 problems, 197026 tokens, 67s
+batch 2 RR1: 64 problems, 183220 tokens, 67s
+batch 2 DD1: 64 problems, 190722 tokens, 67s
+batch 3 RR0: 64 problems, 187820 tokens, 67s
+batch 3 DD0: 64 problems, 200461 tokens, 67s
+batch 3 RR1: 64 problems, 192436 tokens, 67s
+batch 3 DD1: 64 problems, 207353 tokens, 67s
+batch 4 RR0: 64 problems, 193948 tokens, 67s
+batch 4 DD0: 64 problems, 196225 tokens, 67s
+batch 4 RR1: 64 problems, 188041 tokens, 68s
+batch 4 DD1: 64 problems, 197455 tokens, 67s
+batch 5 RR0: 64 problems, 200800 tokens, 67s
+batch 5 DD0: 64 problems, 206038 tokens, 67s
+batch 5 RR1: 64 problems, 192050 tokens, 68s
+batch 5 DD1: 64 problems, 208739 tokens, 67s
+batch 6 RR0: 64 problems, 198360 tokens, 67s
+batch 6 DD0: 64 problems, 204475 tokens, 67s
+batch 6 RR1: 64 problems, 195121 tokens, 67s
+batch 6 DD1: 64 problems, 202796 tokens, 67s
+batch 7 RR0: 64 problems, 190959 tokens, 67s
+batch 7 DD0: 64 problems, 207060 tokens, 67s
+batch 7 RR1: 64 problems, 197396 tokens, 67s
+batch 7 DD1: 64 problems, 204050 tokens, 68s
+batch 8 RR0: 64 problems, 198004 tokens, 67s
+batch 8 DD0: 64 problems, 193806 tokens, 67s
+batch 8 RR1: 64 problems, 192374 tokens, 67s
+batch 8 DD1: 64 problems, 196917 tokens, 67s
+batch 9 RR0: 64 problems, 208175 tokens, 67s
+batch 9 DD0: 64 problems, 215210 tokens, 67s
+batch 9 RR1: 64 problems, 201275 tokens, 67s
+batch 9 DD1: 64 problems, 217536 tokens, 67s
+batch 10 RR0: 64 problems, 197992 tokens, 67s
+batch 10 DD0: 64 problems, 213764 tokens, 67s
+batch 10 RR1: 64 problems, 211434 tokens, 67s
+batch 10 DD1: 64 problems, 213867 tokens, 67s
+batch 11 RR0: 64 problems, 190871 tokens, 67s
+batch 11 DD0: 64 problems, 204201 tokens, 67s
+batch 11 RR1: 64 problems, 186183 tokens, 67s
+batch 11 DD1: 64 problems, 199086 tokens, 67s
+batch 12 RR0: 64 problems, 193527 tokens, 67s
+batch 12 DD0: 64 problems, 204604 tokens, 67s
+batch 12 RR1: 64 problems, 194378 tokens, 67s
+batch 12 DD1: 64 problems, 205837 tokens, 67s
+batch 13 RR0: 64 problems, 198722 tokens, 67s
+batch 13 DD0: 64 problems, 216421 tokens, 67s
+batch 13 RR1: 64 problems, 202203 tokens, 67s
+batch 13 DD1: 64 problems, 210821 tokens, 67s
+batch 14 RR0: 64 problems, 204257 tokens, 67s
+batch 14 DD0: 64 problems, 211640 tokens, 67s
+batch 14 RR1: 64 problems, 195439 tokens, 67s
+batch 14 DD1: 64 problems, 209553 tokens, 68s
+batch 15 RR0: 40 problems, 130828 tokens, 63s
+batch 15 DD0: 40 problems, 136877 tokens, 62s
+batch 15 RR1: 40 problems, 128148 tokens, 62s
+batch 15 DD1: 40 problems, 140037 tokens, 62s
+protocol/results/study8b/sw_math_k16kb96.jsonl: 1000 problems | model Qwen/Qwen3-8B k=16 W=16 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct
+  full              49.8%  unclosed 404
+  RR0               51.0%  unclosed 393  vs full: 61:73 p=0.342
+  DD0               43.0%  unclosed 494  vs full: 109:41 p=2.61e-08
+  RR1               51.3%  unclosed 412  vs full: 51:66 p=0.195
+  DD1               44.1%  unclosed 497  vs full: 96:39 p=1.01e-06

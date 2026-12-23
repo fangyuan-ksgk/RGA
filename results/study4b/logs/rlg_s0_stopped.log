@@ -1,0 +1,13 @@
+
+provenance {"args": {"L0": 2, "W": 64, "anchor": null, "attn_labels": null, "bce": 1.0, "ckpt": null, "cmd": "phase2", "d": 64, "dsa": false, "dsa_topk": 0, "dyn": false, "dyn_norm": false, "dyn_warm": 100, "expand_heads": 0, "heads": 4, "indexer": null, "init": "ckpt_idx/study4b/rra3_s0.pt", "k_mix": true, "kcap": 256, "key_layer": 26, "kmax": 16, "kmin": 8, "ks": "8,16,32,64", "labels": "gsm/labelsA_0_6b", "lam": 0.5, "lr": null, "lt": "grpo", "lt_m": 4, "lt_temp": 0.25, "max_len": 8192, "model": "Qwen/Qwen3-4B", "onp_frac": 1.0, "onp_perm": false, "onpolicy": "gsm/traces_4b_apigen", "out": "ckpt_idx/study4b/rlg_s0.pt", "pos_target": false, "price_max": 0.001, "price_min": 3e-06, "seed": 1, "shard": "0/1", "start": "rga", "steps": 2000, "stream": false, "target_k": null, "tau": 16.0, "traces": null, "train_W": null}, "code_sha": {"ga_triton.py": "1d0a6ded2a12", "indexer.py": "fd21c9a6b01c", "labels.py": "655ce52ad31c", "lookthere.py": "16856ed92755", "sparse.py": "75a5a14acc18", "train.py": "cc2a52ad8137"}, "env": {"GA_GSUM": "1", "GA_TRITON": null, "P2_CKPT": "1", "P2_IDXCKPT": "1", "P2_LAYERWISE": "1"}}
+traces 4000 on-policy traces 4000 sparse layers 34
+0 K=14 KL/tok 0.0698 (avg25 0.0698) (sampled masks) keys differing 4.80 3s
+25 K=10 KL/tok 0.2716 (avg25 0.1812) (sampled masks) keys differing 4.27 42s
+50 K=10 KL/tok 0.4686 (avg25 0.2168) (sampled masks) keys differing 4.51 75s
+75 K=8 KL/tok 0.4505 (avg25 0.2038) (sampled masks) keys differing 3.49 119s
+100 K=15 KL/tok 0.4618 (avg25 0.3174) (sampled masks) keys differing 4.22 157s
+125 K=9 KL/tok 0.5730 (avg25 0.4714) (sampled masks) keys differing 2.95 210s
+150 K=10 KL/tok 0.5750 (avg25 0.4950) (sampled masks) keys differing 2.90 250s
+175 K=9 KL/tok 0.6296 (avg25 0.5021) (sampled masks) keys differing 2.35 286s
+200 K=9 KL/tok 0.9032 (avg25 0.7126) (sampled masks) keys differing 1.86 320s
+225 K=8 KL/tok 0.8482 (avg25 0.7209) (sampled masks) keys differing 1.62 351s

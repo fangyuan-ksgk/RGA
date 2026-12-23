@@ -1,0 +1,5 @@
+full  finished beyond 8192:  187  accuracy 0.743
+RRC0  finished beyond 8192:  137  accuracy 0.737
+DDC0  finished beyond 8192:  123  accuracy 0.667
+RRC1  finished beyond 8192:  144  accuracy 0.722
+DDC1  finished beyond 8192:  135  accuracy 0.615

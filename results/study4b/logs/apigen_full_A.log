@@ -1,0 +1,35 @@
+
+batch 0 full: 32 problems, 20865 tokens, 170s
+batch 1 full: 32 problems, 14398 tokens, 40s
+batch 2 full: 32 problems, 12619 tokens, 32s
+batch 3 full: 32 problems, 12097 tokens, 35s
+batch 4 full: 32 problems, 12917 tokens, 40s
+batch 5 full: 32 problems, 9717 tokens, 17s
+batch 6 full: 32 problems, 14401 tokens, 43s
+batch 7 full: 32 problems, 9761 tokens, 17s
+batch 8 full: 32 problems, 10676 tokens, 17s
+batch 9 full: 32 problems, 19780 tokens, 168s
+batch 10 full: 32 problems, 8786 tokens, 20s
+batch 11 full: 32 problems, 17632 tokens, 168s
+batch 12 full: 32 problems, 10163 tokens, 14s
+batch 13 full: 32 problems, 25076 tokens, 168s
+batch 14 full: 32 problems, 15913 tokens, 37s
+batch 15 full: 32 problems, 8957 tokens, 16s
+batch 16 full: 32 problems, 9355 tokens, 17s
+batch 17 full: 32 problems, 20879 tokens, 168s
+batch 18 full: 32 problems, 9201 tokens, 14s
+batch 19 full: 32 problems, 12222 tokens, 27s
+batch 20 full: 32 problems, 12067 tokens, 30s
+batch 21 full: 32 problems, 9099 tokens, 23s
+batch 22 full: 32 problems, 16691 tokens, 37s
+batch 23 full: 32 problems, 10975 tokens, 24s
+batch 24 full: 32 problems, 12184 tokens, 31s
+batch 25 full: 32 problems, 16494 tokens, 168s
+batch 26 full: 32 problems, 19836 tokens, 168s
+batch 27 full: 32 problems, 24637 tokens, 168s
+batch 28 full: 32 problems, 18278 tokens, 168s
+batch 29 full: 32 problems, 9425 tokens, 19s
+batch 30 full: 32 problems, 11694 tokens, 30s
+batch 31 full: 8 problems, 2580 tokens, 9s
+protocol/results/study4b/apigen_full_A.jsonl: 1000 problems | model Qwen/Qwen3-4B k=32 W=64 maxn=8192 ctx=8192 batch=32 prefill=sparse (per-token, same step as decoding) | scorer=correct_mv
+  full              83.5%  unclosed 11

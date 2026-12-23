@@ -1,0 +1,21 @@
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+batch 0 questp4: 64 problems, 211512 tokens, 1044s
+batch 1 questp4: 64 problems, 201970 tokens, 1041s
+batch 2 questp4: 64 problems, 184959 tokens, 1041s
+batch 3 questp4: 64 problems, 197919 tokens, 1040s
+batch 4 questp4: 64 problems, 193098 tokens, 1040s
+batch 5 questp4: 64 problems, 203343 tokens, 1041s
+batch 6 questp4: 64 problems, 202863 tokens, 1041s
+batch 7 questp4: 64 problems, 192174 tokens, 1041s
+batch 8 questp4: 64 problems, 188725 tokens, 1041s
+batch 9 questp4: 64 problems, 210119 tokens, 1040s
+batch 10 questp4: 64 problems, 203406 tokens, 1043s
+batch 11 questp4: 64 problems, 193594 tokens, 1042s
+batch 12 questp4: 64 problems, 202765 tokens, 1041s
+batch 13 questp4: 64 problems, 205139 tokens, 1041s
+batch 14 questp4: 64 problems, 202638 tokens, 1041s
+batch 15 questp4: 40 problems, 132237 tokens, 674s
+protocol/results/study4b/base_math_A_quest.jsonl: 1000 problems | model Qwen/Qwen3-4B k=32 W=16 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct
+  full              52.3%  unclosed 378
+  questp4           43.4%  unclosed 503  vs full: 120:31 p=1.47e-13

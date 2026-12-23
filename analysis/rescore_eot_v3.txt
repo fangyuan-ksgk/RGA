@@ -1,0 +1,120 @@
+=== protocol/results/study4b/apigen3_A.jsonl  (before | after)
+  full              83.5%  unclosed 11|full              83.5%  unclosed 11
+  RRA0              80.4%  unclosed 0  vs full: 49:18 p=0.000194|RRA0              82.7%  unclosed 0  vs full: 27:19 p=0.302
+  DDA0              82.9%  unclosed 0  vs full: 29:23 p=0.488|DDA0              82.9%  unclosed 0  vs full: 29:23 p=0.488
+  RRA1              79.4%  unclosed 2  vs full: 61:20 p=5.66e-06|RRA1              83.2%  unclosed 2  vs full: 27:24 p=0.78
+  DDA1              82.2%  unclosed 0  vs full: 29:16 p=0.0725|DDA1              82.2%  unclosed 0  vs full: 29:16 p=0.0725
+=== protocol/results/study4b/apigen3_k16kb64.jsonl  (before | after)
+  full              83.5%  unclosed 11|full              83.5%  unclosed 11
+  RRA0              68.9%  unclosed 1  vs full: 165:19 p=3.11e-30|RRA0              81.0%  unclosed 1  vs full: 45:20 p=0.00263
+  DDA0              82.4%  unclosed 0  vs full: 32:21 p=0.169|DDA0              82.4%  unclosed 0  vs full: 32:21 p=0.169
+  RRA1              68.1%  unclosed 0  vs full: 169:15 p=3.57e-34|RRA1              81.1%  unclosed 0  vs full: 45:21 p=0.00427
+  DDA1              81.9%  unclosed 0  vs full: 37:21 p=0.0479|DDA1              81.9%  unclosed 0  vs full: 37:21 p=0.0479
+=== protocol/results/study4b/apigen3_k32kb128.jsonl  (before | after)
+  full              83.5%  unclosed 11|full              83.5%  unclosed 11
+  RRA0              79.9%  unclosed 3  vs full: 52:16 p=1.41e-05|RRA0              82.5%  unclosed 3  vs full: 27:17 p=0.174
+  DDA0              82.3%  unclosed 0  vs full: 34:22 p=0.141|DDA0              82.3%  unclosed 0  vs full: 34:22 p=0.141
+  RRA1              78.2%  unclosed 0  vs full: 74:21 p=4.25e-08|RRA1              82.6%  unclosed 0  vs full: 33:24 p=0.289
+  DDA1              83.1%  unclosed 1  vs full: 30:26 p=0.689|DDA1              83.1%  unclosed 1  vs full: 30:26 p=0.689
+=== protocol/results/study4b/apigen3_k4.jsonl  (before | after)
+  full              83.5%  unclosed 11|full              83.5%  unclosed 11
+  RRA0              51.8%  unclosed 17  vs full: 336:19 p=4.14e-76|RRA0              56.1%  unclosed 17  vs full: 294:20 p=1.24e-63
+  DDA0              46.5%  unclosed 28  vs full: 387:17 p=2.06e-92|DDA0              46.5%  unclosed 28  vs full: 387:17 p=2.06e-92
+  RRA1              50.9%  unclosed 17  vs full: 345:19 p=1.31e-78|RRA1              55.7%  unclosed 17  vs full: 298:20 p=1e-64
+  DDA1              48.3%  unclosed 24  vs full: 377:25 p=7.96e-82|DDA1              48.3%  unclosed 24  vs full: 377:25 p=7.96e-82
+=== protocol/results/study4b/apigen3_k8kb16.jsonl  (before | after)
+  full              83.5%  unclosed 11|full              83.5%  unclosed 11
+  RRA0              69.4%  unclosed 1  vs full: 157:16 p=2.79e-30|RRA0              76.7%  unclosed 1  vs full: 85:17 p=4.7e-12
+  DDA0              79.1%  unclosed 3  vs full: 72:28 p=1.26e-05|DDA0              79.1%  unclosed 3  vs full: 72:28 p=1.26e-05
+  RRA1              67.8%  unclosed 1  vs full: 173:16 p=1.85e-34|RRA1              76.9%  unclosed 1  vs full: 85:19 p=3.79e-11
+  DDA1              80.0%  unclosed 0  vs full: 65:30 p=0.000425|DDA1              80.0%  unclosed 0  vs full: 65:30 p=0.000425
+=== protocol/results/study4b/p2v3_gsm_A.jsonl  (before | after)
+  full              87.1%  unclosed 92|full              87.1%  unclosed 92
+  RR0               85.0%  unclosed 110  vs full: 52:31 p=0.0275|RR0               85.1%  unclosed 110  vs full: 51:31 p=0.0352
+  DD0               86.4%  unclosed 109  vs full: 37:30 p=0.464|DD0               86.4%  unclosed 109  vs full: 37:30 p=0.464
+  RD0               86.0%  unclosed 110  vs full: 39:28 p=0.222|RD0               86.0%  unclosed 110  vs full: 39:28 p=0.222
+  DR0               84.7%  unclosed 124  vs full: 55:31 p=0.0127|DR0               84.7%  unclosed 124  vs full: 55:31 p=0.0127
+  RR1               83.1%  unclosed 126  vs full: 67:27 p=4.5e-05|RR1               83.8%  unclosed 126  vs full: 60:27 p=0.000524
+  DD1               86.2%  unclosed 101  vs full: 35:26 p=0.306|DD1               86.2%  unclosed 101  vs full: 35:26 p=0.306
+=== protocol/results/study4b/p2v3_math_A.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               52.4%  unclosed 390  vs full: 52:53 p=1|RR0               52.4%  unclosed 390  vs full: 52:53 p=1
+  DD0               51.4%  unclosed 392  vs full: 50:41 p=0.402|DD0               51.4%  unclosed 392  vs full: 50:41 p=0.402
+  RD0               50.6%  unclosed 416  vs full: 62:45 p=0.122|RD0               50.6%  unclosed 416  vs full: 62:45 p=0.122
+  DR0               54.1%  unclosed 366  vs full: 41:59 p=0.0886|DR0               54.1%  unclosed 366  vs full: 41:59 p=0.0886
+  RR1               54.1%  unclosed 374  vs full: 45:63 p=0.101|RR1               54.2%  unclosed 374  vs full: 45:64 p=0.0842
+  DD1               51.0%  unclosed 403  vs full: 56:43 p=0.228|DD1               51.0%  unclosed 403  vs full: 56:43 p=0.228
+=== protocol/results/study4b/sw3_gsm_k16kb64.jsonl  (before | after)
+  full              87.1%  unclosed 92|full              87.1%  unclosed 92
+  RR0               80.1%  unclosed 142  vs full: 91:21 p=1.42e-11|RR0               83.0%  unclosed 142  vs full: 62:21 p=7.51e-06
+  DD0               82.8%  unclosed 135  vs full: 70:27 p=1.48e-05|DD0               82.8%  unclosed 135  vs full: 70:27 p=1.48e-05
+  RR1               80.7%  unclosed 141  vs full: 91:27 p=2.69e-09|RR1               83.2%  unclosed 141  vs full: 66:27 p=6.47e-05
+  DD1               83.5%  unclosed 131  vs full: 64:28 p=0.000223|DD1               83.5%  unclosed 131  vs full: 64:28 p=0.000223
+=== protocol/results/study4b/sw3_gsm_k8kb16.jsonl  (before | after)
+  full              87.1%  unclosed 92|full              87.1%  unclosed 92
+  RR0               74.6%  unclosed 200  vs full: 140:15 p=1.33e-26|RR0               75.6%  unclosed 200  vs full: 130:15 p=4.81e-24
+  DD0               64.4%  unclosed 308  vs full: 238:11 p=1.06e-56|DD0               64.4%  unclosed 308  vs full: 238:11 p=1.06e-56
+  RR1               77.0%  unclosed 173  vs full: 125:24 p=1.13e-17|RR1               78.7%  unclosed 173  vs full: 108:24 p=6.38e-14
+  DD1               64.7%  unclosed 316  vs full: 239:15 p=4.37e-53|DD1               64.7%  unclosed 316  vs full: 239:15 p=4.37e-53
+=== protocol/results/study4b/sw3_math_k16kb128.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               50.0%  unclosed 393  vs full: 63:40 p=0.0297|RR0               50.7%  unclosed 393  vs full: 56:40 p=0.125
+  DD0               47.8%  unclosed 442  vs full: 79:34 p=2.77e-05|DD0               47.8%  unclosed 442  vs full: 79:34 p=2.77e-05
+  RR1               52.5%  unclosed 384  vs full: 52:54 p=0.923|RR1               52.8%  unclosed 384  vs full: 49:54 p=0.694
+  DD1               48.3%  unclosed 431  vs full: 72:32 p=0.00011|DD1               48.3%  unclosed 431  vs full: 72:32 p=0.00011
+=== protocol/results/study4b/sw3_math_k16kb32.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               43.2%  unclosed 479  vs full: 118:27 p=9.12e-15|RR0               43.5%  unclosed 479  vs full: 116:28 p=6.3e-14
+  DD0               36.4%  unclosed 556  vs full: 174:15 p=1.69e-35|DD0               36.4%  unclosed 556  vs full: 174:15 p=1.69e-35
+  RR1               43.9%  unclosed 471  vs full: 120:36 p=9.3e-12|RR1               44.6%  unclosed 471  vs full: 114:37 p=2.53e-10
+  DD1               36.1%  unclosed 573  vs full: 175:13 p=2.12e-37|DD1               36.1%  unclosed 573  vs full: 175:13 p=2.12e-37
+=== protocol/results/study4b/sw3_math_k16kb64.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               47.5%  unclosed 425  vs full: 85:37 p=1.65e-05|RR0               48.0%  unclosed 425  vs full: 81:38 p=0.000101
+  DD0               43.0%  unclosed 482  vs full: 115:22 p=2.15e-16|DD0               43.0%  unclosed 482  vs full: 115:22 p=2.15e-16
+  RR1               47.3%  unclosed 430  vs full: 90:40 p=1.37e-05|RR1               47.9%  unclosed 430  vs full: 84:40 p=9.65e-05
+  DD1               43.8%  unclosed 487  vs full: 113:28 p=2.64e-13|DD1               43.8%  unclosed 487  vs full: 113:28 p=2.64e-13
+=== protocol/results/study4b/sw3_math_k32kb128.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               49.5%  unclosed 400  vs full: 72:44 p=0.0118|RR0               49.6%  unclosed 400  vs full: 71:44 p=0.015
+  DD0               47.1%  unclosed 441  vs full: 81:29 p=7.29e-07|DD0               47.1%  unclosed 441  vs full: 81:29 p=7.29e-07
+  RR1               51.5%  unclosed 390  vs full: 56:48 p=0.493|RR1               51.6%  unclosed 390  vs full: 56:49 p=0.558
+  DD1               48.2%  unclosed 429  vs full: 71:30 p=5.53e-05|DD1               48.2%  unclosed 429  vs full: 71:30 p=5.53e-05
+=== protocol/results/study4b/sw3_math_k32kb192.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               52.5%  unclosed 376  vs full: 49:51 p=0.92|RR0               52.5%  unclosed 376  vs full: 49:51 p=0.92
+  DD0               48.8%  unclosed 416  vs full: 69:34 p=0.000728|DD0               48.8%  unclosed 416  vs full: 69:34 p=0.000728
+  RR1               52.4%  unclosed 384  vs full: 54:55 p=1|RR1               52.5%  unclosed 384  vs full: 53:55 p=0.923
+  DD1               49.9%  unclosed 411  vs full: 62:38 p=0.021|DD1               49.9%  unclosed 411  vs full: 62:38 p=0.021
+=== protocol/results/study4b/sw3_math_k4.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               34.9%  unclosed 583  vs full: 187:13 p=1.18e-40|RR0               35.3%  unclosed 583  vs full: 185:15 p=1.98e-38
+  DD0               20.8%  unclosed 731  vs full: 322:7 p=1.45e-85|DD0               20.8%  unclosed 731  vs full: 322:7 p=1.45e-85
+  RR1               34.6%  unclosed 589  vs full: 191:14 p=7.07e-41|RR1               34.8%  unclosed 589  vs full: 189:14 p=2.46e-40
+  DD1               20.5%  unclosed 722  vs full: 323:5 p=1.14e-88|DD1               20.5%  unclosed 722  vs full: 323:5 p=1.14e-88
+=== protocol/results/study4b/sw3_math_k8kb16.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               40.3%  unclosed 517  vs full: 141:21 p=5.08e-23|RR0               41.1%  unclosed 517  vs full: 134:22 p=8.71e-21
+  DD0               30.6%  unclosed 625  vs full: 225:8 p=2.87e-56|DD0               30.6%  unclosed 625  vs full: 225:8 p=2.87e-56
+  RR1               42.3%  unclosed 505  vs full: 129:29 p=2.96e-16|RR1               42.4%  unclosed 505  vs full: 128:29 p=4.84e-16
+  DD1               30.3%  unclosed 639  vs full: 231:11 p=9.85e-55|DD1               30.3%  unclosed 639  vs full: 231:11 p=9.85e-55
+=== protocol/results/study4b/sw3_math_k8kb32.jsonl  (before | after)
+  full              52.3%  unclosed 378|full              52.3%  unclosed 378
+  RR0               44.5%  unclosed 457  vs full: 111:33 p=4.58e-11|RR0               45.3%  unclosed 457  vs full: 103:33 p=1.42e-09
+  DD0               38.2%  unclosed 555  vs full: 153:12 p=2.62e-32|DD0               38.2%  unclosed 555  vs full: 153:12 p=2.62e-32
+  RR1               44.5%  unclosed 457  vs full: 110:32 p=3.23e-11|RR1               45.7%  unclosed 457  vs full: 100:34 p=9.92e-09
+  DD1               38.6%  unclosed 544  vs full: 152:15 p=1.04e-29|DD1               38.6%  unclosed 544  vs full: 152:15 p=1.04e-29
+=== protocol/results/study8b/p2v3_gsm_A.jsonl  (before | after)
+  full              87.3%  unclosed 99|full              87.3%  unclosed 99
+  RR0               85.4%  unclosed 106  vs full: 53:34 p=0.053|RR0               85.4%  unclosed 106  vs full: 53:34 p=0.053
+  DD0               84.6%  unclosed 110  vs full: 50:23 p=0.00212|DD0               84.6%  unclosed 110  vs full: 50:23 p=0.00212
+  RD0               86.0%  unclosed 109  vs full: 42:29 p=0.154|RD0               86.0%  unclosed 109  vs full: 42:29 p=0.154
+  DR0               84.6%  unclosed 129  vs full: 59:32 p=0.00611|DR0               84.6%  unclosed 129  vs full: 59:32 p=0.00611
+  RR1               86.3%  unclosed 104  vs full: 41:31 p=0.289|RR1               86.4%  unclosed 104  vs full: 41:32 p=0.349
+  DD1               85.2%  unclosed 111  vs full: 49:28 p=0.022|DD1               85.2%  unclosed 111  vs full: 49:28 p=0.022
+=== protocol/results/study8b/sw3_gsm_k8kb16.jsonl  (before | after)
+  full              87.3%  unclosed 99|full              87.3%  unclosed 99
+  RR0               74.9%  unclosed 215  vs full: 143:19 p=1.03e-24|RR0               75.0%  unclosed 215  vs full: 142:19 p=1.82e-24
+  DD0               67.4%  unclosed 282  vs full: 210:11 p=7.48e-49|DD0               67.4%  unclosed 282  vs full: 210:11 p=7.48e-49
+  RR1               76.8%  unclosed 195  vs full: 121:16 p=3.9e-21|RR1               76.9%  unclosed 195  vs full: 120:16 p=6.91e-21
+  DD1               68.4%  unclosed 277  vs full: 201:12 p=2.14e-45|DD1               68.4%  unclosed 277  vs full: 201:12 p=2.14e-45

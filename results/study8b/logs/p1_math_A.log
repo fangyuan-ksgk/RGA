@@ -1,0 +1,38 @@
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+batch 0 P1R: 64 problems, 255383 tokens, 71s
+batch 0 P1D: 64 problems, 253263 tokens, 68s
+batch 1 P1R: 64 problems, 254974 tokens, 67s
+batch 1 P1D: 64 problems, 248951 tokens, 68s
+batch 2 P1R: 64 problems, 254901 tokens, 67s
+batch 2 P1D: 64 problems, 248513 tokens, 68s
+batch 3 P1R: 64 problems, 256485 tokens, 67s
+batch 3 P1D: 64 problems, 250114 tokens, 67s
+batch 4 P1R: 64 problems, 252603 tokens, 67s
+batch 4 P1D: 64 problems, 248512 tokens, 68s
+batch 5 P1R: 64 problems, 255086 tokens, 68s
+batch 5 P1D: 64 problems, 253219 tokens, 67s
+batch 6 P1R: 64 problems, 257329 tokens, 68s
+batch 6 P1D: 64 problems, 245176 tokens, 67s
+batch 7 P1R: 64 problems, 256169 tokens, 67s
+batch 7 P1D: 64 problems, 253178 tokens, 67s
+batch 8 P1R: 64 problems, 257082 tokens, 67s
+batch 8 P1D: 64 problems, 256804 tokens, 67s
+batch 9 P1R: 64 problems, 254831 tokens, 68s
+batch 9 P1D: 64 problems, 253063 tokens, 68s
+batch 10 P1R: 64 problems, 252553 tokens, 68s
+batch 10 P1D: 64 problems, 254106 tokens, 67s
+batch 11 P1R: 64 problems, 249307 tokens, 68s
+batch 11 P1D: 64 problems, 245878 tokens, 69s
+batch 12 P1R: 64 problems, 256556 tokens, 68s
+batch 12 P1D: 64 problems, 253583 tokens, 68s
+batch 13 P1R: 64 problems, 255989 tokens, 67s
+batch 13 P1D: 64 problems, 249497 tokens, 68s
+batch 14 P1R: 64 problems, 256851 tokens, 68s
+batch 14 P1D: 64 problems, 255889 tokens, 68s
+batch 15 P1R: 40 problems, 160917 tokens, 62s
+batch 15 P1D: 40 problems, 160429 tokens, 62s
+protocol/results/study8b/p1_math_A.jsonl: 1000 problems | model Qwen/Qwen3-8B k=16 W=16 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct
+  full              49.8%  unclosed 404
+  P1R                0.5%  unclosed 984  vs full: 493:0 p=7.82e-149
+  P1D                3.2%  unclosed 959  vs full: 468:2 p=7.26e-137

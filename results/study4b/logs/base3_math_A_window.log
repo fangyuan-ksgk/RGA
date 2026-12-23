@@ -1,0 +1,21 @@
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+batch 0 window: 64 problems, 256025 tokens, 62s
+batch 1 window: 64 problems, 255791 tokens, 59s
+batch 2 window: 64 problems, 257416 tokens, 59s
+batch 3 window: 64 problems, 256485 tokens, 59s
+batch 4 window: 64 problems, 255304 tokens, 59s
+batch 5 window: 64 problems, 254396 tokens, 59s
+batch 6 window: 64 problems, 254742 tokens, 59s
+batch 7 window: 64 problems, 257637 tokens, 59s
+batch 8 window: 64 problems, 257082 tokens, 59s
+batch 9 window: 64 problems, 254831 tokens, 59s
+batch 10 window: 64 problems, 254995 tokens, 58s
+batch 11 window: 64 problems, 255479 tokens, 59s
+batch 12 window: 64 problems, 256556 tokens, 59s
+batch 13 window: 64 problems, 255989 tokens, 59s
+batch 14 window: 64 problems, 256851 tokens, 60s
+batch 15 window: 40 problems, 160917 tokens, 50s
+protocol/results/study4b/base3_math_A_window.jsonl: 1000 problems | model Qwen/Qwen3-4B k=32 W=64 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct
+  full              52.3%  unclosed 378
+  window             0.0%  unclosed 1000  vs full: 523:0 p=7.28e-158

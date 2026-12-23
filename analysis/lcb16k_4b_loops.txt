@@ -1,0 +1,5 @@
+full  unclosed  373 loops  232 | period tokens median     91 p10    15 p90 
+RRC0  unclosed  416 loops  102 | period tokens median     80 p10     9 p90 
+DDC0  unclosed  383 loops   25 | period tokens median    139 p10     2 p90 
+RRC1  unclosed  408 loops   98 | period tokens median     70 p10     9 p90 
+DDC1  unclosed  376 loops   16 | period tokens median     26 p10     2 p90 

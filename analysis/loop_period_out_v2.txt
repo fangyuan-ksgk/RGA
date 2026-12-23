@@ -1,0 +1,28 @@
+== study4b/p2v2_gsm_A
+full  unclosed   92 loops   30 | period tokens median    167 p10    67
+RR0   unclosed  121 loops   53 | period tokens median    109 p10    28
+DD0   unclosed  104 loops    8 | period tokens median    227 p10    17
+RD0   unclosed   93 loops    5 | period tokens median    689 p10    34
+DR0   unclosed  117 loops   45 | period tokens median     76 p10    21
+RR1   unclosed  119 loops   54 | period tokens median     87 p10    24
+DD1   unclosed 93 loops 0
+== study4b/p2_math_A
+full  unclosed  378 loops   14 | period tokens median     28 p10    11
+RR0   unclosed  359 loops    9 | period tokens median     42 p10    13
+DD0   unclosed  405 loops    2 | period tokens median     16 p10    16
+RD0   unclosed  424 loops    7 | period tokens median     17 p10    13
+DR0   unclosed  351 loops    7 | period tokens median     62 p10    17
+RR1   unclosed  368 loops    9 | period tokens median     72 p10    18
+DD1   unclosed  427 loops    2 | period tokens median     24 p10    19
+== study4b/code2_lcb8k_A
+full  unclosed  546 loops  118 | period tokens median    119 p10    20
+RRC0  unclosed  539 loops   38 | period tokens median    112 p10    10
+DDC0  unclosed  503 loops   10 | period tokens median     24 p10     5
+RRC1  unclosed  535 loops   45 | period tokens median     91 p10     8
+DDC1  unclosed  501 loops   14 | period tokens median     12 p10     3
+== study8b/code2_lcb8k_A
+full  unclosed  558 loops   86 | period tokens median     68 p10    17
+RRC0  unclosed  601 loops   16 | period tokens median     23 p10     2
+DDC0  unclosed  547 loops    8 | period tokens median    854 p10     2
+RRC1  unclosed  569 loops   15 | period tokens median    296 p10     4
+DDC1  unclosed  548 loops    7 | period tokens median     11 p10     1

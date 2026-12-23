@@ -1,0 +1,21 @@
+k=16 traces=97
+  rga   mean 0.1021 median 0.0942 | vs RRA: lower 73 higher 24 p=6.4e-07 | vs DDA: lower 89 higher 8 p=2e-18
+  attn  mean 0.2155 median 0.2191 | vs RRA: lower 8 higher 89 p=2e-18 | vs DDA: lower 87 higher 10 p=1.8e-16
+  RRA   mean 0.1530 median 0.1518 | vs DDA: lower 97 higher 0 p=1.3e-29
+  DDA   mean 0.2606 median 0.2636 | vs RRA: lower 0 higher 97 p=1.3e-29
+  LTG   mean 1.0554 median 1.0331 | vs RRA: lower 0 higher 97 p=1.3e-29 | vs DDA: lower 0 higher 97 p=1.3e-29
+  LTJ   mean 0.2719 median 0.2500 | vs RRA: lower 2 higher 95 p=6e-26 | vs DDA: lower 47 higher 50 p=0.84
+k=32 traces=97
+  rga   mean 0.0402 median 0.0351 | vs RRA: lower 87 higher 10 p=1.8e-16 | vs DDA: lower 91 higher 6 p=1.3e-20
+  attn  mean 0.1172 median 0.1260 | vs RRA: lower 16 higher 81 p=1.2e-11 | vs DDA: lower 84 higher 13 p=6.9e-14
+  RRA   mean 0.0986 median 0.1027 | vs DDA: lower 95 higher 2 p=6e-26
+  DDA   mean 0.1474 median 0.1487 | vs RRA: lower 2 higher 95 p=6e-26
+  LTG   mean 0.8762 median 0.8690 | vs RRA: lower 0 higher 97 p=1.3e-29 | vs DDA: lower 0 higher 97 p=1.3e-29
+  LTJ   mean 0.1408 median 0.1307 | vs RRA: lower 11 higher 86 p=1.4e-15 | vs DDA: lower 54 higher 43 p=0.31
+k=64 traces=97
+  rga   mean 0.0279 median 0.0238 | vs RRA: lower 75 higher 22 p=6.1e-08 | vs DDA: lower 87 higher 10 p=1.8e-16
+  attn  mean 0.0518 median 0.0493 | vs RRA: lower 33 higher 64 p=0.0022 | vs DDA: lower 89 higher 8 p=2e-18
+  RRA   mean 0.0474 median 0.0427 | vs DDA: lower 91 higher 6 p=1.3e-20
+  DDA   mean 0.0687 median 0.0657 | vs RRA: lower 6 higher 91 p=1.3e-20
+  LTG   mean 0.6573 median 0.6692 | vs RRA: lower 0 higher 97 p=1.3e-29 | vs DDA: lower 0 higher 97 p=1.3e-29
+  LTJ   mean 0.0641 median 0.0640 | vs RRA: lower 5 higher 92 p=8.6e-22 | vs DDA: lower 57 higher 40 p=0.1

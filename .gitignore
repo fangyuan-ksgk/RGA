@@ -1,0 +1,12 @@
+__pycache__/
+*.pt
+!gsm/labelsA_0_6b/*.pt
+ckpt_idx/
+_download/
+*.jsonl
+!analysis/*.jsonl
+!results/*.jsonl
+protocol/data/
+protocol/results/
+gsm/traces_*
+gsm/gen_*

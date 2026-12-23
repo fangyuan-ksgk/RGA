@@ -1,0 +1,16 @@
+
+===== k=32  traces=20  (keys/layer = 1 + W + k, W=64)
+Part 2  KL(full||sparse) per token, mean over traces: base 0.8806  S1 0.0344  S2 0.0689  S3 0.1135
+        traces where S2 (disjoint from S1) removes > half of the base KL: 20/20;  S2 < 2 x S1: 11/20
+        S2 keys whose token also occurs in S1 (same row): 0.541
+Part 3  S1 keys not in the round-0 top-32 of -G0 (conditional): 0.711;  S1 keys with -G0 <= 0 (useless alone): 0.385
+  RRC3  Part 1: missed S1 keys with a same-token substitute picked: 0.303 (chance 0.329; missed keys that have another copy in the row: 0.922) | Part 3 recall: emergent 0.232, standalone 0.303
+  DDC3  Part 1: missed S1 keys with a same-token substitute picked: 0.313 (chance 0.324; missed keys that have another copy in the row: 0.919) | Part 3 recall: emergent 0.234, standalone 0.310
+
+===== k=64  traces=20  (keys/layer = 1 + W + k, W=64)
+Part 2  KL(full||sparse) per token, mean over traces: base 0.8806  S1 0.0268  S2 0.0646  S3 0.1239
+        traces where S2 (disjoint from S1) removes > half of the base KL: 20/20;  S2 < 2 x S1: 6/20
+        S2 keys whose token also occurs in S1 (same row): 0.594
+Part 3  S1 keys not in the round-0 top-64 of -G0 (conditional): 0.721;  S1 keys with -G0 <= 0 (useless alone): 0.411
+  RRC3  Part 1: missed S1 keys with a same-token substitute picked: 0.386 (chance 0.457; missed keys that have another copy in the row: 0.921) | Part 3 recall: emergent 0.294, standalone 0.395
+  DDC3  Part 1: missed S1 keys with a same-token substitute picked: 0.395 (chance 0.448; missed keys that have another copy in the row: 0.917) | Part 3 recall: emergent 0.298, standalone 0.399

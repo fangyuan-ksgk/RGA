@@ -1,0 +1,14 @@
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+batch 0 questp4: 64 problems, 55298 tokens, 1060s
+batch 1 questp4: 64 problems, 61534 tokens, 1056s
+batch 2 questp4: 64 problems, 79436 tokens, 1054s
+batch 3 questp4: 64 problems, 73573 tokens, 1053s
+batch 4 questp4: 64 problems, 54120 tokens, 1054s
+batch 5 questp4: 64 problems, 59756 tokens, 1054s
+batch 6 questp4: 64 problems, 63291 tokens, 1053s
+batch 7 questp4: 64 problems, 82020 tokens, 1053s
+batch 8 questp4: 29 problems, 20785 tokens, 522s
+protocol/results/study8b/dom_ifeval_A_quest.jsonl: 541 problems | model Qwen/Qwen3-8B k=16 W=16 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct_mv
+  full              83.5%  unclosed 23
+  questp4           66.2%  unclosed 28  vs full: 116:22 p=1.28e-16

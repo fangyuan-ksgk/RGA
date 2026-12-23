@@ -1,0 +1,21 @@
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+batch 0 questp4: 64 problems, 173279 tokens, 1045s
+batch 1 questp4: 64 problems, 180997 tokens, 1043s
+batch 2 questp4: 64 problems, 185712 tokens, 1041s
+batch 3 questp4: 64 problems, 187914 tokens, 1041s
+batch 4 questp4: 64 problems, 161636 tokens, 1040s
+batch 5 questp4: 64 problems, 171368 tokens, 1041s
+batch 6 questp4: 64 problems, 175435 tokens, 1042s
+batch 7 questp4: 64 problems, 181209 tokens, 1041s
+batch 8 questp4: 64 problems, 176264 tokens, 1040s
+batch 9 questp4: 64 problems, 164356 tokens, 1040s
+batch 10 questp4: 64 problems, 184466 tokens, 1040s
+batch 11 questp4: 64 problems, 165874 tokens, 1040s
+batch 12 questp4: 64 problems, 163023 tokens, 1041s
+batch 13 questp4: 64 problems, 150964 tokens, 1041s
+batch 14 questp4: 64 problems, 187254 tokens, 1041s
+batch 15 questp4: 40 problems, 100780 tokens, 673s
+protocol/results/study4b/dom_mmlupro_A_quest.jsonl: 1000 problems | model Qwen/Qwen3-4B k=32 W=16 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct_mv
+  full              45.0%  unclosed 326
+  questp4           37.3%  unclosed 433  vs full: 124:47 p=3.38e-09

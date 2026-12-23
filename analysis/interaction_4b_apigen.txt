@@ -1,0 +1,68 @@
+
+===== P1R k=16 traces=97  KL own 0.7275  swapped keys/row/layer 13.2
+A) swaps m: first-order predicted change | measured change | KL after | vs own
+  m=  1  -562.1630 | -0.4811 | 0.2464 | better 94 worse 3 p=1.9e-24
+  m=  2  -686.3800 | -0.4248 | 0.3027 | better 93 worse 4 p=4.6e-23
+  m=  4  -725.9168 | -0.3688 | 0.3587 | better 93 worse 4 p=4.6e-23
+  m=  8  -740.8413 | -0.3274 | 0.4001 | better 91 worse 6 p=1.3e-20
+  m= 16  -748.0995 | -0.2961 | 0.4314 | better 88 worse 9 p=2e-17
+B) measured change, keys:   even -0.4089 + odd -0.4930 = -0.9019  vs together -0.2961
+   measured change, layers: 2-8 -0.3026 + 9-20 -0.3872 + 21+ -0.4263 = -1.1161  vs together -0.2961
+   check: KL own vs the gradient pass, max |diff| 1.4e-07
+C) gumbel temperatures [0.05, 0.106, 0.224, 0.473, 1.0] keys changed/row/layer [5.1, 7.5, 10.1, 12.1, 13.3]
+C) prop   assembled 0.1345 (vs own: better 97 worse 0 p=1.3e-29; vs full RGA swap: better 97 worse 0 p=1.3e-29) | best single mask 0.2416 | per-row minimum (biased) 0.0544 | candidates 0.7275 0.2464 0.3027 0.3587 0.4001 0.4314
+          share of rows won by each candidate (first = own): 0.26 0.27 0.12 0.09 0.09 0.17
+C) gumbel assembled 0.5449 (vs own: better 94 worse 3 p=1.9e-24; vs full RGA swap: better 25 worse 72 p=1.9e-06) | best single mask 0.6745 | per-row minimum (biased) 0.3456 | candidates 0.7275 0.7195 0.7379 0.8329 1.0071 1.2022
+          share of rows won by each candidate (first = own): 0.20 0.19 0.18 0.15 0.14 0.15
+
+===== P1R k=64 traces=97  KL own 0.4540  swapped keys/row/layer 39.2
+A) swaps m: first-order predicted change | measured change | KL after | vs own
+  m=  1  -766.4902 | -0.1573 | 0.2968 | better 88 worse 9 p=2e-17
+  m=  2  -872.7304 | -0.0557 | 0.3984 | better 61 worse 36 p=0.014
+  m=  4  -903.7247 | +0.0401 | 0.4942 | better 42 worse 55 p=0.22
+  m=  8  -915.7519 | +0.1187 | 0.5727 | better 23 worse 74 p=2e-07
+  m= 16  -921.0764 | +0.1753 | 0.6293 | better 18 worse 79 p=2.7e-10
+  m= 32  -923.9320 | +0.2120 | 0.6661 | better 16 worse 81 p=1.2e-11
+  m= 64  -925.0660 | +0.2228 | 0.6768 | better 13 worse 84 p=6.9e-14
+B) measured change, keys:   even +0.0391 + odd -0.0717 = -0.0326  vs together +0.2228
+   measured change, layers: 2-8 -0.1923 + 9-20 +0.0141 + 21+ -0.0140 = -0.1923  vs together +0.2228
+   check: KL own vs the gradient pass, max |diff| 1.2e-07
+C) gumbel temperatures [0.05, 0.082, 0.136, 0.224, 0.368, 0.607, 1.0] keys changed/row/layer [8.6, 12.1, 16.7, 22.1, 27.7, 32.7, 36.7]
+C) prop   assembled 0.1593 (vs own: better 95 worse 2 p=6e-26; vs full RGA swap: better 97 worse 0 p=1.3e-29) | best single mask 0.2867 | per-row minimum (biased) 0.0554 | candidates 0.4540 0.2968 0.3984 0.4942 0.5727 0.6293 0.6661 0.6768
+          share of rows won by each candidate (first = own): 0.40 0.23 0.09 0.06 0.04 0.04 0.05 0.09
+C) gumbel assembled 0.2079 (vs own: better 97 worse 0 p=1.3e-29; vs full RGA swap: better 96 worse 1 p=1.2e-27) | best single mask 0.3506 | per-row minimum (biased) 0.1081 | candidates 0.4540 0.4311 0.4008 0.4162 0.4144 0.4702 0.5275 0.6320
+          share of rows won by each candidate (first = own): 0.11 0.12 0.12 0.13 0.13 0.13 0.13 0.14
+
+===== RRA k=16 traces=97  KL own 0.1530  swapped keys/row/layer 9.8
+A) swaps m: first-order predicted change | measured change | KL after | vs own
+  m=  1  -14.2620 | +0.1211 | 0.2741 | better 18 worse 79 p=2.7e-10
+  m=  2  -20.8282 | +0.2642 | 0.4172 | better 0 worse 97 p=1.3e-29
+  m=  4  -21.8707 | +0.4069 | 0.5599 | better 0 worse 97 p=1.3e-29
+  m=  8  -22.8458 | +0.5463 | 0.6993 | better 0 worse 97 p=1.3e-29
+  m= 16  -23.1384 | +0.5980 | 0.7510 | better 0 worse 97 p=1.3e-29
+B) measured change, keys:   even +0.3254 + odd +0.1530 = +0.4784  vs together +0.5980
+   measured change, layers: 2-8 -0.0223 + 9-20 +0.2872 + 21+ +0.2797 = +0.5446  vs together +0.5980
+   check: KL own vs the gradient pass, max |diff| 4.3e-08
+C) gumbel temperatures [0.05, 0.106, 0.224, 0.473, 1.0] keys changed/row/layer [1.1, 1.9, 3.5, 6.3, 9.6]
+C) prop   assembled 0.0915 (vs own: better 78 worse 19 p=1.2e-09; vs full RGA swap: better 97 worse 0 p=1.3e-29) | best single mask 0.1477 | per-row minimum (biased) 0.0454 | candidates 0.1530 0.2741 0.4172 0.5599 0.6993 0.7510
+          share of rows won by each candidate (first = own): 0.52 0.22 0.09 0.06 0.05 0.07
+C) gumbel assembled 0.1245 (vs own: better 86 worse 11 p=1.4e-15; vs full RGA swap: better 97 worse 0 p=1.3e-29) | best single mask 0.1429 | per-row minimum (biased) 0.0690 | candidates 0.1530 0.1537 0.1549 0.1601 0.1863 0.3480
+          share of rows won by each candidate (first = own): 0.14 0.14 0.16 0.18 0.19 0.19
+
+===== RRA k=64 traces=97  KL own 0.0474  swapped keys/row/layer 32.2
+A) swaps m: first-order predicted change | measured change | KL after | vs own
+  m=  1  -0.7467 | +0.3863 | 0.4337 | better 0 worse 97 p=1.3e-29
+  m=  2  -1.1561 | +0.5715 | 0.6189 | better 0 worse 97 p=1.3e-29
+  m=  4  -1.6709 | +0.7351 | 0.7825 | better 0 worse 97 p=1.3e-29
+  m=  8  -2.2811 | +0.8789 | 0.9263 | better 0 worse 97 p=1.3e-29
+  m= 16  -2.9339 | +1.0042 | 1.0517 | better 0 worse 97 p=1.3e-29
+  m= 32  -3.4354 | +1.1045 | 1.1519 | better 0 worse 97 p=1.3e-29
+  m= 64  -3.4975 | +1.1279 | 1.1754 | better 0 worse 97 p=1.3e-29
+B) measured change, keys:   even +0.8039 + odd +0.6373 = +1.4411  vs together +1.1279
+   measured change, layers: 2-8 +0.2252 + 9-20 +0.7776 + 21+ +0.7686 = +1.7714  vs together +1.1279
+   check: KL own vs the gradient pass, max |diff| 1.4e-08
+C) gumbel temperatures [0.05, 0.082, 0.136, 0.224, 0.368, 0.607, 1.0] keys changed/row/layer [1.0, 1.5, 2.4, 3.8, 6.2, 10.1, 16.1]
+C) prop   assembled 0.1752 (vs own: better 12 worse 85 p=1e-14; vs full RGA swap: better 97 worse 0 p=1.3e-29) | best single mask 0.0474 | per-row minimum (biased) 0.0291 | candidates 0.0474 0.4337 0.6189 0.7825 0.9263 1.0517 1.1519 1.1754
+          share of rows won by each candidate (first = own): 0.54 0.13 0.06 0.05 0.04 0.04 0.05 0.08
+C) gumbel assembled 0.0393 (vs own: better 85 worse 12 p=1e-14; vs full RGA swap: better 97 worse 0 p=1.3e-29) | best single mask 0.0438 | per-row minimum (biased) 0.0270 | candidates 0.0474 0.0479 0.0474 0.0480 0.0482 0.0491 0.0532 0.0617
+          share of rows won by each candidate (first = own): 0.09 0.08 0.09 0.09 0.10 0.12 0.15 0.28

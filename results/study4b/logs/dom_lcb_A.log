@@ -1,0 +1,87 @@
+
+batch 0 full: 64 problems, 209823 tokens, 92s
+batch 0 RR0: 64 problems, 207258 tokens, 60s
+batch 0 DD0: 64 problems, 199739 tokens, 60s
+batch 0 RR1: 64 problems, 210143 tokens, 60s
+batch 0 DD1: 64 problems, 202026 tokens, 60s
+batch 1 full: 64 problems, 208452 tokens, 89s
+batch 1 RR0: 64 problems, 206783 tokens, 58s
+batch 1 DD0: 64 problems, 202783 tokens, 104s
+batch 1 RR1: 64 problems, 207291 tokens, 58s
+batch 1 DD1: 64 problems, 198752 tokens, 122s
+batch 2 full: 64 problems, 195114 tokens, 94s
+batch 2 RR0: 64 problems, 189394 tokens, 63s
+batch 2 DD0: 64 problems, 182612 tokens, 64s
+batch 2 RR1: 64 problems, 188292 tokens, 63s
+batch 2 DD1: 64 problems, 181732 tokens, 64s
+batch 3 full: 64 problems, 203860 tokens, 89s
+batch 3 RR0: 64 problems, 199041 tokens, 59s
+batch 3 DD0: 64 problems, 195148 tokens, 59s
+batch 3 RR1: 64 problems, 197211 tokens, 59s
+batch 3 DD1: 64 problems, 192404 tokens, 59s
+batch 4 full: 64 problems, 193450 tokens, 92s
+batch 4 RR0: 64 problems, 189046 tokens, 60s
+batch 4 DD0: 64 problems, 183298 tokens, 61s
+batch 4 RR1: 64 problems, 189753 tokens, 61s
+batch 4 DD1: 64 problems, 183078 tokens, 61s
+batch 5 full: 64 problems, 197269 tokens, 93s
+batch 5 RR0: 64 problems, 196954 tokens, 61s
+batch 5 DD0: 64 problems, 184944 tokens, 68s
+batch 5 RR1: 64 problems, 195177 tokens, 61s
+batch 5 DD1: 64 problems, 181214 tokens, 64s
+batch 6 full: 64 problems, 199881 tokens, 89s
+batch 6 RR0: 64 problems, 200567 tokens, 62s
+batch 6 DD0: 64 problems, 191558 tokens, 59s
+batch 6 RR1: 64 problems, 197092 tokens, 59s
+batch 6 DD1: 64 problems, 191644 tokens, 62s
+batch 7 full: 64 problems, 197526 tokens, 93s
+batch 7 RR0: 64 problems, 194590 tokens, 65s
+batch 7 DD0: 64 problems, 185795 tokens, 68s
+batch 7 RR1: 64 problems, 191248 tokens, 62s
+batch 7 DD1: 64 problems, 184418 tokens, 69s
+batch 8 full: 64 problems, 186697 tokens, 91s
+batch 8 RR0: 64 problems, 182867 tokens, 61s
+batch 8 DD0: 64 problems, 181973 tokens, 61s
+batch 8 RR1: 64 problems, 184086 tokens, 60s
+batch 8 DD1: 64 problems, 177108 tokens, 62s
+batch 9 full: 64 problems, 203621 tokens, 90s
+batch 9 RR0: 64 problems, 203296 tokens, 58s
+batch 9 DD0: 64 problems, 192720 tokens, 74s
+batch 9 RR1: 64 problems, 197306 tokens, 59s
+batch 9 DD1: 64 problems, 192383 tokens, 68s
+batch 10 full: 64 problems, 204400 tokens, 91s
+batch 10 RR0: 64 problems, 198968 tokens, 58s
+batch 10 DD0: 64 problems, 195705 tokens, 59s
+batch 10 RR1: 64 problems, 203267 tokens, 57s
+batch 10 DD1: 64 problems, 196542 tokens, 59s
+batch 11 full: 64 problems, 199884 tokens, 91s
+batch 11 RR0: 64 problems, 197355 tokens, 60s
+batch 11 DD0: 64 problems, 193066 tokens, 60s
+batch 11 RR1: 64 problems, 198872 tokens, 57s
+batch 11 DD1: 64 problems, 194441 tokens, 60s
+batch 12 full: 64 problems, 201570 tokens, 92s
+batch 12 RR0: 64 problems, 194187 tokens, 57s
+batch 12 DD0: 64 problems, 190353 tokens, 63s
+batch 12 RR1: 64 problems, 195902 tokens, 59s
+batch 12 DD1: 64 problems, 190177 tokens, 64s
+batch 13 full: 64 problems, 206612 tokens, 91s
+batch 13 RR0: 64 problems, 204012 tokens, 60s
+batch 13 DD0: 64 problems, 191995 tokens, 63s
+batch 13 RR1: 64 problems, 198915 tokens, 60s
+batch 13 DD1: 64 problems, 198342 tokens, 63s
+batch 14 full: 64 problems, 201406 tokens, 93s
+batch 14 RR0: 64 problems, 195587 tokens, 59s
+batch 14 DD0: 64 problems, 192738 tokens, 73s
+batch 14 RR1: 64 problems, 199504 tokens, 61s
+batch 14 DD1: 64 problems, 191510 tokens, 65s
+batch 15 full: 40 problems, 128885 tokens, 77s
+batch 15 RR0: 40 problems, 124770 tokens, 57s
+batch 15 DD0: 40 problems, 125391 tokens, 54s
+batch 15 RR1: 40 problems, 128522 tokens, 53s
+batch 15 DD1: 40 problems, 120674 tokens, 61s
+protocol/results/study4b/dom_lcb_A.jsonl: 1000 problems | model Qwen/Qwen3-4B k=32 W=16 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct_mv
+  full              23.4%  unclosed 749
+  RR0               21.6%  unclosed 718  vs full: 53:35 p=0.0693
+  DD0               28.7%  unclosed 690  vs full: 19:72 p=1.97e-08
+  RR1               22.7%  unclosed 730  vs full: 43:36 p=0.5
+  DD1               29.1%  unclosed 689  vs full: 18:75 p=1.92e-09

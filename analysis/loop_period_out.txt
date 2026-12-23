@@ -1,0 +1,28 @@
+== study4b/p2v2_gsm_A
+full  unclosed   92 loops   12 | period tokens median    130 p10    14 p90    352 | period <= W=16: 2 | >=3 copies 12 | not continuous (dropped) 22 | onset median 0.63
+RR0   unclosed  121 loops   35 | period tokens median     78 p10    13 p90    170 | period <= W=16: 4 | >=3 copies 35 | not continuous (dropped) 24 | onset median 0.43
+DD0   unclosed  104 loops    3 | period tokens median     19 p10    17 p90     88 | period <= W=16: 0 | >=3 copies 3 | not continuous (dropped) 6 | onset median 0.18
+RD0   unclosed   93 loops    2 | period tokens median     60 p10    34 p90     85 | period <= W=16: 0 | >=3 copies 2 | not continuous (dropped) 6 | onset median 0.16
+DR0   unclosed  117 loops   35 | period tokens median     57 p10    21 p90    148 | period <= W=16: 3 | >=3 copies 35 | not continuous (dropped) 13 | onset median 0.41
+RR1   unclosed  119 loops   37 | period tokens median     60 p10    10 p90    131 | period <= W=16: 5 | >=3 copies 37 | not continuous (dropped) 20 | onset median 0.41
+DD1   unclosed 93 loops 0
+== study4b/p2_math_A
+full  unclosed  378 loops   10 | period tokens median     16 p10    11 p90    317 | period <= W=16: 5 | >=3 copies 10 | not continuous (dropped) 8 | onset median 0.57
+RR0   unclosed  359 loops    6 | period tokens median     17 p10    13 p90     46 | period <= W=16: 3 | >=3 copies 6 | not continuous (dropped) 8 | onset median 0.18
+DD0   unclosed  405 loops    2 | period tokens median     16 p10    16 p90     17 | period <= W=16: 1 | >=3 copies 2 | not continuous (dropped) 4 | onset median 0.52
+RD0   unclosed  424 loops    6 | period tokens median     16 p10    13 p90     43 | period <= W=16: 3 | >=3 copies 6 | not continuous (dropped) 7 | onset median 0.47
+DR0   unclosed  351 loops    4 | period tokens median     23 p10    17 p90     62 | period <= W=16: 0 | >=3 copies 4 | not continuous (dropped) 4 | onset median 0.51
+RR1   unclosed  368 loops    5 | period tokens median     23 p10    18 p90     72 | period <= W=16: 0 | >=3 copies 5 | not continuous (dropped) 7 | onset median 0.43
+DD1   unclosed  427 loops    2 | period tokens median     24 p10    19 p90     29 | period <= W=16: 0 | >=3 copies 2 | not continuous (dropped) 0 | onset median 0.36
+== study4b/code2_lcb8k_A
+full  unclosed  546 loops   66 | period tokens median     56 p10    12 p90    190 | period <= W=16: 10 | >=3 copies 65 | not continuous (dropped) 61 | onset median 0.53
+RRC0  unclosed  539 loops   20 | period tokens median     34 p10     7 p90    111 | period <= W=16: 7 | >=3 copies 20 | not continuous (dropped) 31 | onset median 0.52
+DDC0  unclosed  503 loops    7 | period tokens median      9 p10     2 p90    141 | period <= W=16: 5 | >=3 copies 7 | not continuous (dropped) 11 | onset median 0.51
+RRC1  unclosed  535 loops   28 | period tokens median     54 p10     3 p90    161 | period <= W=16: 5 | >=3 copies 28 | not continuous (dropped) 41 | onset median 0.70
+DDC1  unclosed  501 loops    9 | period tokens median      9 p10     1 p90     38 | period <= W=16: 8 | >=3 copies 9 | not continuous (dropped) 14 | onset median 0.77
+== study8b/code2_lcb8k_A
+full  unclosed  558 loops   61 | period tokens median     38 p10    13 p90    151 | period <= W=16: 8 | >=3 copies 61 | not continuous (dropped) 34 | onset median 0.58
+RRC0  unclosed  601 loops   11 | period tokens median      3 p10     2 p90     44 | period <= W=16: 8 | >=3 copies 11 | not continuous (dropped) 20 | onset median 0.71
+DDC0  unclosed  547 loops    2 | period tokens median      4 p10     2 p90      5 | period <= W=16: 2 | >=3 copies 2 | not continuous (dropped) 10 | onset median 0.34
+RRC1  unclosed  569 loops    7 | period tokens median     12 p10     2 p90    114 | period <= W=16: 5 | >=3 copies 7 | not continuous (dropped) 18 | onset median 0.35
+DDC1  unclosed  548 loops    4 | period tokens median      3 p10     1 p90     11 | period <= W=16: 4 | >=3 copies 4 | not continuous (dropped) 11 | onset median 0.52

@@ -1,0 +1,84 @@
+== sw3_math_k112
+ DD0 45.2% unclosed 469 vs full: 80:34 p=1.96e-05
+ DD1 44.4% unclosed 459 vs full: 85:31 p=5.44e-07
+ RR0 46.6% unclosed 447 vs full: 75:43 p=0.00412
+ RR1 46.6% unclosed 448 vs full: 73:41 p=0.0035
+ full 49.8% unclosed 404
+== sw3_math_k32kb192
+ DD0 49.4% unclosed 424 vs full: 57:53 p=0.775
+ DD1 48.8% unclosed 424 vs full: 62:52 p=0.399
+ RR0 51.6% unclosed 395 vs full: 46:64 p=0.105
+ RR1 51.6% unclosed 387 vs full: 39:57 p=0.0822
+ full 49.8% unclosed 404
+== p2v3_math_A
+ DD0 47.1% unclosed 457 vs full: 71:44 p=0.015
+ DD1 48.7% unclosed 440 vs full: 58:47 p=0.329
+ RR0 50.7% unclosed 394 vs full: 43:52 p=0.412
+ RR1 50.8% unclosed 408 vs full: 54:64 p=0.407
+ full 49.8% unclosed 404
+== sw3_math_k16kb64
+ DD0 41.5% unclosed 512 vs full: 109:26 p=2.77e-13
+ DD1 41.4% unclosed 507 vs full: 107:23 p=3.79e-14
+ RR0 46.6% unclosed 441 vs full: 73:41 p=0.0035
+ RR1 47.5% unclosed 435 vs full: 74:51 p=0.0487
+ full 49.8% unclosed 404
+== sw3_math_k16kb32
+ DD0 34.4% unclosed 603 vs full: 171:17 p=3.45e-33
+ DD1 35.6% unclosed 582 vs full: 157:15 p=5.13e-31
+ RR0 39.3% unclosed 534 vs full: 134:29 p=2.47e-17
+ RR1 39.9% unclosed 522 vs full: 128:29 p=4.84e-16
+ full 49.8% unclosed 404
+== sw3_math_k8kb32
+ DD0 37.3% unclosed 575 vs full: 149:24 p=3.1e-23
+ DD1 39.5% unclosed 538 vs full: 135:32 p=2.96e-16
+ RR0 43.8% unclosed 482 vs full: 104:44 p=8.87e-07
+ RR1 43.1% unclosed 489 vs full: 102:35 p=8.69e-09
+ full 49.8% unclosed 404
+== sw3_math_k8kb16
+ DD0 29.9% unclosed 654 vs full: 216:17 p=4.27e-45
+ DD1 30.1% unclosed 649 vs full: 209:12 p=1.32e-47
+ RR0 36.2% unclosed 577 vs full: 158:22 p=1.46e-26
+ RR1 36.9% unclosed 568 vs full: 154:25 p=7.24e-24
+ full 49.8% unclosed 404
+== sw3_math_k4
+ DD0 23.1% unclosed 724 vs full: 275:8 p=1.22e-70
+ DD1 24.1% unclosed 679 vs full: 261:4 p=6.88e-72
+ RR0 32.6% unclosed 607 vs full: 189:17 p=6.6e-38
+ RR1 31.9% unclosed 623 vs full: 200:21 p=8.3e-38
+ full 49.8% unclosed 404
+== base3_math_A_window
+ full 49.8% unclosed 404
+ window 0.0% unclosed 1000 vs full: 498:0 p=2.44e-150
+== sw3_gsm_k112
+ DD0 83.6% unclosed 123 vs full: 60:23 p=5.97e-05
+ DD1 84.0% unclosed 128 vs full: 54:21 p=0.000176
+ RR0 84.0% unclosed 126 vs full: 59:26 p=0.000447
+ RR1 84.1% unclosed 125 vs full: 59:27 p=0.000732
+ full 87.3% unclosed 99
+== sw3_gsm_k32kb192
+ DD0 86.7% unclosed 101 vs full: 36:30 p=0.539
+ DD1 86.9% unclosed 97 vs full: 35:31 p=0.712
+ RR0 85.5% unclosed 112 vs full: 46:28 p=0.0474
+ RR1 86.2% unclosed 108 vs full: 39:28 p=0.222
+ full 87.3% unclosed 99
+== p2v3_gsm_A
+ DD0 84.6% unclosed 110 vs full: 50:23 p=0.00212
+ DD1 85.2% unclosed 111 vs full: 49:28 p=0.022
+ RR0 85.4% unclosed 106 vs full: 53:34 p=0.053
+ RR1 86.3% unclosed 104 vs full: 41:31 p=0.289
+ full 87.3% unclosed 99
+== sw3_gsm_k16kb64
+ DD0 82.1% unclosed 152 vs full: 78:26 p=3.28e-07
+ DD1 83.9% unclosed 130 vs full: 64:30 p=0.000588
+ RR0 83.9% unclosed 133 vs full: 66:32 p=0.00077
+ RR1 83.6% unclosed 140 vs full: 69:32 p=0.000296
+ full 87.3% unclosed 99
+== sw3_gsm_k8kb16
+ DD0 67.4% unclosed 282 vs full: 210:11 p=7.48e-49
+ DD1 68.4% unclosed 277 vs full: 201:12 p=2.14e-45
+ RR0 74.9% unclosed 215 vs full: 143:19 p=1.03e-24
+ RR1 76.8% unclosed 195 vs full: 121:16 p=3.9e-21
+ full 87.3% unclosed 99
+== base3_gsm_A_window
+ full 87.3% unclosed 99
+ window 0.0% unclosed 1000 vs full: 873:0 p=3.18e-263

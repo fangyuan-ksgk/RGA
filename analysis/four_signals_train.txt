@@ -1,0 +1,10 @@
+toys 1000
+start                            0.3172 +- 0.0095
+best subset                      0.0210 +- 0.0004
+RGA final                        0.1537 +- 0.0059
+RGA mean of last 50 steps        0.1569 +- 0.0031
+SparDA final                     0.0648 +- 0.0020
+SparDA mean of last 50 steps     0.0648 +- 0.0020
+Dash final                       0.2079 +- 0.0069
+Dash mean of last 50 steps       0.2074 +- 0.0069
+RGA lower KL than SparDA in 289 | higher in 669 | same in 42

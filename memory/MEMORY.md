@@ -1,0 +1,14 @@
+- [Kill by PID only](kill-by-pid-only.md) — pkill -f / kill $(pgrep -f) kills the tool's own shell
+- [RGA indexer project](rga-indexer-project.md) — ~/rga_evict, living PDFs, online GA vs online RGA insight
+- [No small-sample reports](no-small-sample-reports.md) — only report finished, powered comparisons; no win/loss on <~20 items
+- [Headline metric: min k](headline-metric-min-k.md) — fewest tokens matching full accuracy, vs DSA/window/Quest baselines
+- [Disk cleanup rules](disk-cleanup-keep-api-data.md) — 200GB counts all files; keep API-generated data
+- [Keep GPU busy](keep-gpu-busy.md) — always have the next chain queued + a completion watcher
+- [Strict experiment order](strict-experiment-order.md) — report step order, finish each step first, 4B before 8B
+- [Headline result](headline-result.md) — what "headline result" refers to (8B MATH: RGA 61 keys vs DSA none ≤273)
+- [agy supervisor](agy-supervisor.md) — Gemini audits my code via /agy; never restrict it; agy reviews fixes before GPU runs
+- [Numbers from files only](numbers-from-files-only.md) — never retype results; paste from files into agy/user messages
+- [Attention is not causation](attention-not-causation.md) — core principle; SparDA is not a proper opponent (same class as DSA)
+- [Causal-target papers tested](causal-target-papers-tested.md) — LookThere/OperatorSHAP lost to the RGA target on 4B; recipe unchanged
+- [No p-values in tables](no-p-values-in-tables.md) — show accuracy and gap to full attention only
+- [Server migration Dec 2026](server-migration-2026-12.md) — repo fangyuan-ksgk/RGA + releases; HANDOFF.md is the work list

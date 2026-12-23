@@ -1,0 +1,21 @@
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+batch 0 windowp4: 64 problems, 257279 tokens, 61s
+batch 1 windowp4: 64 problems, 257229 tokens, 58s
+batch 2 windowp4: 64 problems, 257079 tokens, 58s
+batch 3 windowp4: 64 problems, 257312 tokens, 59s
+batch 4 windowp4: 64 problems, 257367 tokens, 59s
+batch 5 windowp4: 64 problems, 257210 tokens, 58s
+batch 6 windowp4: 64 problems, 256973 tokens, 58s
+batch 7 windowp4: 64 problems, 257455 tokens, 61s
+batch 8 windowp4: 64 problems, 257470 tokens, 58s
+batch 9 windowp4: 64 problems, 257286 tokens, 58s
+batch 10 windowp4: 64 problems, 257100 tokens, 58s
+batch 11 windowp4: 64 problems, 257368 tokens, 57s
+batch 12 windowp4: 64 problems, 256876 tokens, 59s
+batch 13 windowp4: 64 problems, 257487 tokens, 58s
+batch 14 windowp4: 64 problems, 257117 tokens, 58s
+batch 15 windowp4: 40 problems, 160564 tokens, 50s
+protocol/results/study4b/base_gsm_A_window.jsonl: 1000 problems | model Qwen/Qwen3-4B k=32 W=16 maxn=4096 ctx=4096 batch=64 prefill=sparse (per-token, same step as decoding) | scorer=correct
+  full              87.1%  unclosed 92
+  windowp4           0.0%  unclosed 1000  vs full: 871:0 p=1.27e-262

@@ -1,0 +1,6 @@
+row   acc   closed  acc|closed  median_ngen(closed)  mean_ngen(all)
+full  0.571    627  0.911        5389              9706
+RRC0  0.529    584  0.906        4084              9652
+DDC0  0.546    617  0.885        3902              9075
+RRC1  0.534    592  0.902        4027              9622
+DDC1  0.546    624  0.875        3928              9114
