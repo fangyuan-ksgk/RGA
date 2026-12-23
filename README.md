@@ -60,7 +60,7 @@ KBIG_LAYERS=$(seq -s, 9 20) KBIG=256 python eval_sparse.py --model Qwen/Qwen3-4B
   --maxn 4096 --ctx 4096 --W 64 --k 32 --rows full,RR0=ckpt_idx/study4b/rr_s0.pt,DD0=ckpt_idx/study4b/dd3_s0.pt --out OUT.jsonl
 ```
    Keys/layer = 1 + 64 + mean selected: k32/KBIG256 176, k32/192 153, k32/128 131, k16/128 120, k16/64 98, k8/16 76, k4 69.
-   The saved result files have no text, so they cannot be passed to `--full_from`; let `full` run again.
+   To reuse full attention's rows add `--full_from FILE` with a raw file (restored by `env/restore.sh`: `gsm/eval*_L4k*.jsonl`, `protocol/results/`). The slim `results/*.gz` files have no text.
 5. `chain_v3.sh`, `chain_sweep_v3*.sh` (GSM8K, MATH), `chain_code3*.sh`, `chain_lcb16k.sh` (LiveCodeBench), `chain_apigen*.sh` (APIGen).
    Chains wait for markers in `gsm/chain.log`; that log is included, so finished steps count as done.
 
